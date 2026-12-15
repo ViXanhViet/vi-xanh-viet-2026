@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vị Xanh Việt – GenTea 2026 | Đánh thức vị trà Việt – Chạm tri thức, thắp sáng hành trình xanh</title>
+    <title>Vị Xanh Việt – GenTea 2026 | Trường THPT Bình Mỹ – An Giang</title>
 
     <!-- Google Fonts: Be Vietnam Pro & Playfair Display -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +28,8 @@
                             soft: '#ecfdf5',
                             cream: '#fafaf5',
                             gold: '#d97706',
-                            amber: '#fbbf24'
+                            amber: '#fbbf24',
+                            night: '#061326'
                         }
                     }
                 }
@@ -36,19 +37,11 @@
         }
     </script>
 
-    <!-- Leaflet.js CDN -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-
     <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        body {
-            background-color: #fafaf5;
-            color: #1c1917;
-            scroll-behavior: smooth;
-        }
+        body { background-color: #fafaf5; color: #1c1917; scroll-behavior: smooth; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #fafaf5; }
         ::-webkit-scrollbar-thumb { background: #a7f3d0; border-radius: 99px; }
@@ -56,152 +49,166 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Hiệu ứng ánh đèn phát sáng lung linh trên bản đồ */
-        .beacon-wrap {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .beacon-core {
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #fef3c7 15%, #fbbf24 55%, #d97706 100%);
-            border: 2px solid #ffffff;
-            box-shadow: 0 0 12px 4px rgba(251, 191, 36, 0.9), 0 0 22px 8px rgba(217, 119, 6, 0.5);
-            z-index: 2;
-        }
-        .beacon-ring {
-            position: absolute;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: rgba(251, 191, 36, 0.45);
-            animation: pulseBeacon 2.2s infinite ease-out;
-            z-index: 1;
-        }
-        .beacon-active .beacon-core {
-            width: 22px;
-            height: 22px;
-            background: radial-gradient(circle, #ffffff 10%, #fde68a 40%, #f59e0b 100%);
-            box-shadow: 0 0 20px 9px rgba(251, 191, 36, 1), 0 0 38px 14px rgba(16, 185, 129, 0.8);
-        }
-        .beacon-active .beacon-ring {
-            width: 62px;
-            height: 62px;
-            background: rgba(251, 191, 36, 0.65);
-            animation: pulseActive 1.2s infinite ease-out;
-        }
-        @keyframes pulseBeacon {
-            0% { transform: scale(0.45); opacity: 0.95; }
-            70% { transform: scale(1.45); opacity: 0.15; }
-            100% { transform: scale(1.65); opacity: 0; }
-        }
-        @keyframes pulseActive {
-            0% { transform: scale(0.4); opacity: 1; }
-            70% { transform: scale(1.7); opacity: 0.25; }
-            100% { transform: scale(2.0); opacity: 0; }
-        }
-
-        /* Chuyển tab mượt */
-        .tab-content { display: none; animation: fadeSlide 0.22s ease-out; }
+        .tab-content { display: none; animation: fadeSlide 0.25s ease-out; }
         .tab-content.active { display: block; }
         @keyframes fadeSlide {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Popup Leaflet đẹp */
-        .leaflet-popup-content-wrapper {
-            border-radius: 1rem;
-            padding: 0;
-            overflow: hidden;
-            box-shadow: 0 12px 30px rgba(6, 95, 70, 0.22);
+        /* Hiệu ứng sóng đèn & tia sáng cung tròn */
+        @keyframes rippleExpand {
+            0% { r: 3; opacity: 0.95; stroke-width: 2.2; }
+            100% { r: 24; opacity: 0; stroke-width: 0.4; }
         }
-        .leaflet-popup-content {
-            margin: 0;
-            width: 275px !important;
+        .ripple-ring { animation: rippleExpand 1.7s infinite ease-out; }
+
+        @keyframes arcFlow {
+            0% { stroke-dashoffset: 340; opacity: 0.2; }
+            25% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 0; }
+        }
+        .energy-arc {
+            stroke-dasharray: 340;
+            stroke-dashoffset: 340;
+            animation: arcFlow 2.6s ease-out forwards;
+        }
+
+        /* Hiệu ứng chữ +0.35 cm bay lên */
+        @keyframes floatUpCm {
+            0% { transform: translateY(0) scale(0.85); opacity: 1; }
+            70% { opacity: 1; }
+            100% { transform: translateY(-28px) scale(1.15); opacity: 0; }
+        }
+        .float-cm-badge { animation: floatUpCm 2.2s ease-out forwards; }
+
+        @keyframes teaPulse {
+            0% { r: 5; opacity: 0.85; }
+            100% { r: 19; opacity: 0; }
+        }
+        .tea-pulse-ring { animation: teaPulse 2.5s infinite ease-out; }
+        .tea-marker-group { cursor: pointer; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); transform-box: fill-box; transform-origin: center; }
+        .tea-marker-group:hover { filter: brightness(1.25); }
+
+        /* Hiệu ứng Sách Lật 3D (Flipbook) */
+        .flipbook-scene { perspective: 1600px; }
+        .flip-spread {
+            transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        .flip-next-anim { animation: flipNextPage 0.45s ease; }
+        .flip-prev-anim { animation: flipPrevPage 0.45s ease; }
+        @keyframes flipNextPage {
+            0% { transform: rotateY(0deg); opacity: 1; }
+            45% { transform: rotateY(-18deg); opacity: 0.65; }
+            100% { transform: rotateY(0deg); opacity: 1; }
+        }
+        @keyframes flipPrevPage {
+            0% { transform: rotateY(0deg); opacity: 1; }
+            45% { transform: rotateY(18deg); opacity: 0.65; }
+            100% { transform: rotateY(0deg); opacity: 1; }
+        }
+
+        /* Toàn màn hình bản đồ */
+        #map-art-container:fullscreen {
+            border-radius: 0;
+            height: 100vh !important;
+            max-height: 100vh !important;
+            display: flex;
+            flex-direction: column;
+        }
+        #map-art-container:fullscreen #map-stage {
+            height: calc(100vh - 88px) !important;
         }
     </style>
 </head>
 <body class="font-sans bg-tea-cream text-stone-800 antialiased">
 
     <!-- ========================================================================= -->
-    <!-- 1. KHUNG CHỪA SẴN ĐẦU TRANG (HEADER SLOT)                                 -->
-    <!-- HƯỚNG DẪN: Thầy/Học sinh thay nội dung bên dưới bằng Logo Trường THPT     -->
-    <!-- Bình Mỹ, tên Đội thi và Logo Cuộc thi GenTea 2026                         -->
+    <!-- 1. KHUNG CHỜ ĐẦU TRANG (HEADER SLOT)                                      -->
     <!-- ========================================================================= -->
-    <header id="custom-header-slot" class="bg-white border-b-2 border-dashed border-emerald-300/80">
-        <div class="max-w-[1440px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <header id="custom-header-slot" class="bg-white border-b-2 border-dashed border-emerald-300/80 transition-all">
+        <div class="max-w-[1460px] mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-tea-soft border border-dashed border-tea-primary/50 flex items-center justify-center text-tea-primary shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-tea-soft border border-dashed border-tea-primary/50 flex items-center justify-center text-tea-primary shrink-0">
                     <i data-lucide="award" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <div class="text-xs font-extrabold text-tea-primary uppercase tracking-wider">
-                        KHUNG CHỪA SẴN ĐẦU TRANG (HEADER SLOT)
+                    <div id="header-custom-title" contenteditable="false" class="text-xs sm:text-sm font-extrabold text-tea-primary tracking-wide outline-none rounded px-1">
+                        Trường THPT Bình Mỹ - An Giang • Dự án GenTea 2026
                     </div>
-                    <p class="text-[11px] text-stone-500">
-                        Trường THPT Bình Mỹ (An Giang) • Tên Đội thi: [Điền tên Đội] • Logo Cuộc thi GenTea 2026
+                    <p class="text-[11px] text-stone-500 px-1">
+                        Khung chờ Đầu trang (Header Slot) – Bấm “Sửa nhanh” để chỉnh tên Đội thi hoặc “Ẩn” khi trình chiếu.
                     </p>
                 </div>
             </div>
-            <span class="text-[11px] font-semibold text-tea-primary bg-tea-soft px-3 py-1 rounded-full border border-emerald-200">
-                Vị trí chèn Logo & Banner dự thi
-            </span>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleEditHeader()" id="btn-edit-header" class="px-2.5 py-1 rounded-lg bg-tea-soft hover:bg-emerald-100 text-tea-primary text-[11px] font-bold border border-emerald-200 transition flex items-center gap-1">
+                    <i data-lucide="pencil" class="w-3 h-3"></i> <span>Sửa nhanh</span>
+                </button>
+                <button onclick="toggleHideHeader()" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-600 text-[11px] font-semibold transition">
+                    Ẩn
+                </button>
+            </div>
         </div>
     </header>
+    <div id="header-restore-bar" class="hidden bg-tea-dark text-center py-1">
+        <button onclick="toggleHideHeader()" class="text-[11px] text-emerald-200 hover:text-tea-amber underline font-medium">
+            Hiện lại khu vực Đầu trang (Header Slot)
+        </button>
+    </div>
 
     <!-- ========================================================================= -->
-    <!-- 2. THANH TIÊU ĐỀ CHÍNH, SLOGAN & THỐNG KÊ TRỰC TIẾP                       -->
+    <!-- 2. THANH TIÊU ĐỀ CHÍNH, SLOGAN & TRẠNG THÁI ĐỒNG BỘ GOOGLE SHEETS         -->
     <!-- ========================================================================= -->
-    <section class="bg-gradient-to-r from-tea-dark via-tea-primary to-emerald-800 text-white shadow-lg">
-        <div class="max-w-[1440px] mx-auto px-4 py-4">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <!-- Thương hiệu & Slogan -->
-                <div class="flex items-start sm:items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur border border-white/25 flex items-center justify-center shrink-0">
+    <section class="bg-gradient-to-r from-[#042f2e] via-tea-dark to-[#064e3b] text-white shadow-lg border-b border-emerald-700/50">
+        <div class="max-w-[1460px] mx-auto px-4 py-3.5">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5">
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400/25 to-amber-400/25 backdrop-blur border border-amber-300/35 flex items-center justify-center shrink-0">
                         <i data-lucide="leaf" class="w-7 h-7 text-tea-amber"></i>
                     </div>
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight font-serif">VỊ XANH VIỆT – GENTEA 2026</h1>
-                            <span class="text-[10px] font-bold uppercase tracking-wider bg-tea-amber text-tea-dark px-2.5 py-0.5 rounded-full">World T.E.A Fest</span>
+                            <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight font-serif text-white">VỊ XANH VIỆT – GENTEA 2026</h1>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-tea-amber text-tea-night px-2.5 py-0.5 rounded-full">World T.E.A Fest</span>
                         </div>
-                        <p class="text-xs sm:text-sm text-emerald-100 italic font-medium mt-0.5">
+                        <p class="text-xs sm:text-sm text-amber-200/95 italic font-medium mt-0.5">
                             “Đánh thức vị trà Việt – Chạm tri thức, thắp sáng hành trình xanh”
                         </p>
                     </div>
                 </div>
 
-                <!-- Thanh thống kê trực tiếp -->
-                <div class="grid grid-cols-3 gap-2.5">
-                    <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl px-3 py-2">
-                        <div class="text-[10px] text-emerald-200 uppercase font-semibold flex items-center gap-1">
-                            <i data-lucide="users" class="w-3 h-3 text-tea-amber"></i> Ghé thăm
-                        </div>
-                        <div id="stat-visitors" class="text-sm sm:text-lg font-extrabold text-white mt-0.5">1,286</div>
+                <!-- 4 Ô thống kê trực tiếp + Nút đồng bộ Google Sheets -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl px-3 py-1.5">
+                        <div class="text-[10px] text-emerald-200 uppercase font-semibold">Lượt ghé thăm</div>
+                        <div id="live-visitors" class="text-sm sm:text-base font-extrabold text-white">1,520</div>
                     </div>
-                    <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl px-3 py-2">
+                    <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl px-3 py-1.5">
                         <div class="text-[10px] text-emerald-200 uppercase font-semibold flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-tea-amber animate-ping"></span> Đèn sáng
+                            <span class="w-2 h-2 rounded-full bg-tea-amber animate-ping"></span> Đèn đang sáng
                         </div>
-                        <div id="stat-lights" class="text-sm sm:text-lg font-extrabold text-tea-amber mt-0.5">0</div>
+                        <div id="live-lights" class="text-sm sm:text-base font-extrabold text-tea-amber">0</div>
                     </div>
-                    <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl px-3 py-2">
-                        <div class="text-[10px] text-emerald-200 uppercase font-semibold flex items-center gap-1">
-                            <i data-lucide="map-pin" class="w-3 h-3 text-tea-amber"></i> Top Tỉnh
-                        </div>
-                        <div id="stat-top-province" class="text-xs sm:text-sm font-extrabold text-white mt-1 truncate">An Giang</div>
+                    <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl px-3 py-1.5">
+                        <div class="text-[10px] text-emerald-200 uppercase font-semibold">Top Tỉnh</div>
+                        <div id="live-top-prov" class="text-xs sm:text-sm font-extrabold text-emerald-300 truncate mt-0.5">An Giang</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur border border-emerald-400/40 rounded-xl px-2.5 py-1.5 flex flex-col justify-between">
+                        <div id="sync-status-badge" class="text-[10px] font-bold text-amber-200 truncate">⏳ Đang kết nối Sheets...</div>
+                        <button onclick="syncFromGoogleSheets(true)" class="mt-0.5 text-[10px] font-extrabold bg-emerald-500/30 hover:bg-emerald-500/50 text-white px-2 py-0.5 rounded-lg border border-emerald-300/40 transition text-center">
+                            🔄 Đồng bộ ngay
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- TOAST THÔNG BÁO (Thay thế hoàn toàn alert) -->
-    <div id="toast" class="fixed top-5 right-5 z-[9999] max-w-sm bg-tea-dark text-white px-4 py-3 rounded-2xl shadow-2xl border border-tea-amber/60 flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-[-12px]">
+    <!-- TOAST THÔNG BÁO (Không dùng alert) -->
+    <div id="toast" class="fixed top-5 right-5 z-[9999] max-w-sm bg-tea-night text-white px-4 py-3 rounded-2xl shadow-2xl border border-tea-amber/60 flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-[-12px]">
         <div class="w-8 h-8 rounded-full bg-tea-amber/20 text-tea-amber flex items-center justify-center shrink-0">
             <i data-lucide="sparkles" class="w-4 h-4"></i>
         </div>
@@ -209,10 +216,10 @@
     </div>
 
     <!-- ========================================================================= -->
-    <!-- 3. BỐ CỤC CHIA ĐÔI (TRÁI 55% - PHẢI 45% STICKY MAP)                       -->
+    <!-- 3. BỐ CỤC CHÍNH CHIA ĐÔI (TRÁI 55% - 5 TAB | PHẢI 45% - BẢN ĐỒ CANVAS)    -->
     <!-- ========================================================================= -->
-    <main class="max-w-[1440px] mx-auto px-3 sm:px-4 py-5">
-        <div class="flex flex-col lg:flex-row gap-5 items-start">
+    <main class="max-w-[1460px] mx-auto px-3 sm:px-4 py-5">
+        <div class="flex flex-col-reverse lg:flex-row gap-5 items-start">
 
             <!-- ================================================================= -->
             <!-- CỘT TRÁI (55%): 5 TAB TÍNH NĂNG                                   -->
@@ -221,304 +228,333 @@
 
                 <!-- Thanh 5 Tab -->
                 <div class="bg-white rounded-2xl p-1.5 shadow-sm border border-emerald-100 flex overflow-x-auto no-scrollbar gap-1 sticky top-2 z-30">
-                    <button onclick="switchTab('regions')" data-tab="regions" class="tab-btn flex-1 min-w-[105px] py-2.5 px-2.5 rounded-xl text-xs font-bold bg-tea-primary text-white shadow-sm flex items-center justify-center gap-1.5 transition">
+                    <button onclick="switchTab('regions')" data-tab="regions" class="tab-btn flex-1 min-w-[100px] py-2.5 px-2 rounded-xl text-xs font-semibold text-stone-600 hover:bg-tea-soft flex items-center justify-center gap-1.5 transition">
                         <i data-lucide="mountain" class="w-4 h-4"></i><span>Vùng Trà</span>
                     </button>
-                    <button onclick="switchTab('checkin')" data-tab="checkin" class="tab-btn flex-1 min-w-[110px] py-2.5 px-2.5 rounded-xl text-xs font-semibold text-stone-600 hover:bg-tea-soft flex items-center justify-center gap-1.5 transition">
+                    <button onclick="switchTab('checkin')" data-tab="checkin" class="tab-btn flex-1 min-w-[105px] py-2.5 px-2 rounded-xl text-xs font-bold bg-tea-primary text-white shadow-sm flex items-center justify-center gap-1.5 transition">
                         <i data-lucide="flame" class="w-4 h-4"></i><span>Thắp Đèn</span>
                     </button>
-                    <button onclick="switchTab('library')" data-tab="library" class="tab-btn flex-1 min-w-[130px] py-2.5 px-2.5 rounded-xl text-xs font-semibold text-stone-600 hover:bg-tea-soft flex items-center justify-center gap-1.5 transition">
+                    <button onclick="switchTab('catalog')" data-tab="catalog" class="tab-btn flex-1 min-w-[125px] py-2.5 px-2 rounded-xl text-xs font-semibold text-stone-600 hover:bg-tea-soft flex items-center justify-center gap-1.5 transition">
                         <i data-lucide="book-open" class="w-4 h-4"></i><span>Đặc Sản & Sách</span>
                     </button>
-                    <button onclick="switchTab('stats')" data-tab="stats" class="tab-btn flex-1 min-w-[115px] py-2.5 px-2.5 rounded-xl text-xs font-semibold text-stone-600 hover:bg-tea-soft flex items-center justify-center gap-1.5 transition">
+                    <button onclick="switchTab('stats')" data-tab="stats" class="tab-btn flex-1 min-w-[100px] py-2.5 px-2 rounded-xl text-xs font-semibold text-stone-600 hover:bg-tea-soft flex items-center justify-center gap-1.5 transition">
                         <i data-lucide="bar-chart-3" class="w-4 h-4"></i><span>Thống Kê</span>
                     </button>
-                    <button onclick="switchTab('green')" data-tab="green" class="tab-btn flex-1 min-w-[115px] py-2.5 px-2.5 rounded-xl text-xs font-semibold text-stone-600 hover:bg-tea-soft flex items-center justify-center gap-1.5 transition">
+                    <button onclick="switchTab('green')" data-tab="green" class="tab-btn flex-1 min-w-[105px] py-2.5 px-2 rounded-xl text-xs font-semibold text-stone-600 hover:bg-tea-soft flex items-center justify-center gap-1.5 transition">
                         <i data-lucide="sprout" class="w-4 h-4"></i><span>Chậu Xanh</span>
                     </button>
                 </div>
 
                 <!-- ------------------------------------------------------------- -->
-                <!-- TAB 1: VÙNG TRÀ (12 ĐỊA DANH TRỨ DANH VIỆT NAM)               -->
+                <!-- TAB 1: VÙNG TRÀ (12 VÙNG TRÀ & KÍCH THƯỚC LÁ TRÀ THEO CM)     -->
                 <!-- ------------------------------------------------------------- -->
-                <section id="panel-regions" class="tab-content active bg-white rounded-3xl p-5 shadow-sm border border-emerald-100 space-y-4">
+                <section id="panel-regions" class="tab-content bg-white rounded-3xl p-5 shadow-sm border border-emerald-100 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-emerald-100 pb-3">
                         <div>
-                            <h2 class="text-lg font-extrabold text-tea-primary font-serif">12 Vùng Trà Trứ Danh Việt Nam</h2>
-                            <p class="text-xs text-stone-500">Chạm vào từng địa danh để bay thẳng tới vị trí trên bản đồ và khám phá di sản.</p>
+                            <h2 class="text-lg font-extrabold text-tea-primary font-serif">12 Vùng Trà Trứ Danh & Kích Thước Lá Trà (cm)</h2>
+                            <p class="text-xs text-stone-500">Mỗi lượt khách chọn trà, lá trà vùng đó tăng thêm <strong>+0.35 cm</strong> để đánh giá sức hút và định hướng phát triển.</p>
                         </div>
-                        <span class="self-start sm:self-center text-xs font-bold bg-tea-soft text-tea-primary px-3 py-1 rounded-full">12 địa danh</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="filterRegions('all')" data-rf="all" class="rf-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-tea-primary text-white">Tất cả (12)</button>
+                            <button onclick="filterRegions('lam-dong')" data-rf="lam-dong" class="rf-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-tea-soft text-tea-primary">Lâm Đồng</button>
+                            <button onclick="filterRegions('tay-nguyen')" data-rf="tay-nguyen" class="rf-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-tea-soft text-tea-primary">Tây Nguyên</button>
+                            <button onclick="filterRegions('mien-bac')" data-rf="mien-bac" class="rf-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-tea-soft text-tea-primary">Miền Bắc</button>
+                        </div>
                     </div>
-
-                    <!-- Thẻ chi tiết vùng trà đang chọn -->
-                    <div id="region-detail-card" class="bg-gradient-to-br from-tea-soft/80 to-amber-50/50 rounded-2xl p-4 border border-emerald-200 space-y-2.5"></div>
-
-                    <!-- Lưới 12 vùng trà -->
-                    <div id="regions-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[430px] overflow-y-auto pr-1"></div>
+                    <div id="regions-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[560px] overflow-y-auto pr-1"></div>
                 </section>
 
                 <!-- ------------------------------------------------------------- -->
-                <!-- TAB 2: THẮP ĐÈN CHECK-IN (GEN Z)                              -->
+                <!-- TAB 2: THẮP ĐÈN (ĐỊA CHỈ 2 CẤP TỈNH -> XÃ + ĐỒNG BỘ SHEETS)  -->
                 <!-- ------------------------------------------------------------- -->
-                <section id="panel-checkin" class="tab-content bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-emerald-100 space-y-4">
+                <section id="panel-checkin" class="tab-content active bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-emerald-100 space-y-4">
                     <div class="border-b border-emerald-100 pb-3">
                         <h2 class="text-lg font-extrabold text-tea-primary font-serif flex items-center gap-2">
                             <i data-lucide="sparkles" class="w-5 h-5 text-tea-gold"></i>
-                            Thắp Đèn Check-in Trên Bản Đồ Việt Nam
+                            Thắp Đèn Đọc Sách & Nuôi Lớn Lá Trà Việt
                         </h2>
-                        <p class="text-xs text-stone-500 mt-0.5">Chọn tâm trạng, vùng trà, đặc sản và sách đang đọc để bùng sáng ánh đèn vàng rực tại tọa độ đó.</p>
+                        <p class="text-xs text-stone-500 mt-0.5">Dữ liệu được lưu đồng bộ trực tiếp lên <strong>Google Sheets (5TB Drive)</strong>. Đèn vàng sáng tại đúng Tỉnh/Xã của bạn và lá trà vùng chọn lớn thêm <strong>+0.35 cm</strong>!</p>
                     </div>
 
-                    <form id="checkin-form" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <form id="checkin-form" class="space-y-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
-                                <label class="block text-xs font-bold text-stone-700 mb-1">Tên / Biệt danh của bạn</label>
-                                <input type="text" id="ci-name" placeholder="VD: Minh Anh, Thầy Hòa..." class="w-full bg-tea-cream border border-emerald-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-tea-primary">
+                                <label class="block text-xs font-bold text-stone-700 mb-1">Tên / Biệt danh</label>
+                                <input type="text" id="ci-name" placeholder="VD: Thầy Hoà, Minh Anh..." class="w-full bg-tea-cream border border-emerald-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-tea-primary">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-stone-700 mb-1">Tỉnh/Thành đang ở (34 tỉnh thành)</label>
-                                <select id="ci-province" onchange="autoSuggestCombo()" class="w-full bg-tea-cream border border-emerald-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tea-primary"></select>
+                                <label class="block text-xs font-bold text-stone-700 mb-1">Tỉnh/Thành (34 tỉnh)</label>
+                                <select id="ci-province" onchange="onProvinceChange()" class="w-full bg-tea-soft/80 border border-emerald-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold text-tea-primary focus:outline-none focus:ring-2 focus:ring-tea-primary"></select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-stone-700 mb-1">Xã / Phường</label>
+                                <input type="text" id="ci-ward" list="ward-suggestions" placeholder="Chọn hoặc nhập Xã/Phường..." class="w-full bg-tea-cream border border-emerald-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-tea-primary">
+                                <datalist id="ward-suggestions"></datalist>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-bold text-stone-700 mb-1">Địa điểm trà muốn thắp đèn</label>
-                                <select id="ci-spot" onchange="autoSuggestCombo()" class="w-full bg-tea-soft/70 border border-emerald-300 rounded-xl px-3 py-2.5 text-xs font-bold text-tea-primary focus:outline-none focus:ring-2 focus:ring-tea-primary"></select>
+                                <label class="block text-xs font-bold text-emerald-800 mb-1">🍃 Chọn 1 trong 12 vùng trà</label>
+                                <select id="ci-region" onchange="onRegionSelectChange()" class="w-full bg-white border border-emerald-300 rounded-xl px-3 py-2.5 text-xs font-bold text-tea-primary focus:outline-none focus:ring-2 focus:ring-tea-primary"></select>
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-stone-700 mb-1">Tâm trạng uống trà</label>
-                                <select id="ci-mood" onchange="autoSuggestCombo()" class="w-full bg-amber-50/70 border border-amber-200 rounded-xl px-3 py-2.5 text-xs font-bold text-amber-900 focus:outline-none focus:ring-2 focus:ring-tea-gold"></select>
+                                <label class="block text-xs font-bold text-emerald-800 mb-1">🍵 Loại trà thưởng thức</label>
+                                <select id="ci-tea" class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-tea-primary"></select>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
-                                <label class="block text-xs font-bold text-emerald-800 mb-1">🍵 Loại Trà</label>
-                                <select id="ci-tea" class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-tea-primary"></select>
+                                <label class="block text-xs font-bold text-amber-800 mb-1">✨ Tâm trạng uống trà</label>
+                                <select id="ci-mood" class="w-full bg-amber-50/80 border border-amber-200 rounded-xl px-3 py-2.5 text-xs font-bold text-amber-900 focus:outline-none focus:ring-2 focus:ring-tea-gold"></select>
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-amber-800 mb-1">🍲 Đặc Sản Vùng Miền</label>
+                                <label class="block text-xs font-bold text-amber-800 mb-1">🍲 Đặc sản vùng miền</label>
                                 <select id="ci-food" class="w-full bg-white border border-amber-200 rounded-xl px-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-tea-gold"></select>
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-indigo-800 mb-1">📖 Sách Đang Đọc</label>
+                                <label class="block text-xs font-bold text-indigo-800 mb-1">📖 Sách đang đọc</label>
                                 <select id="ci-book" class="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-600"></select>
                             </div>
                         </div>
 
-                        <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-tea-primary via-emerald-700 to-tea-primary hover:from-tea-dark hover:to-emerald-800 text-white font-extrabold text-sm shadow-lg active:scale-[0.99] transition flex items-center justify-center gap-2 border-b-4 border-tea-dark">
-                            <i data-lucide="sparkles" class="w-5 h-5 text-tea-amber"></i>
-                            <span>Thắp Đèn Lên Bản Đồ</span>
-                        </button>
+                        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                            <button type="submit" id="btn-submit-checkin" class="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-tea-gold to-emerald-700 hover:from-amber-600 hover:to-emerald-800 text-white font-extrabold text-sm shadow-lg active:scale-[0.99] transition flex items-center justify-center gap-2 border-b-4 border-emerald-900">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-yellow-100"></i>
+                                <span>Thắp Đèn Lên Bản Đồ</span>
+                            </button>
+                            <button type="button" onclick="openSelectedBookFlipbook()" class="sm:w-auto px-4 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                                <span>Mở Sách Lật 3D Đọc Ngay</span>
+                            </button>
+                        </div>
                     </form>
+
+                    <!-- Hộp công thức pha trà 30 giây sau khi Thắp Đèn -->
+                    <div id="brew-recipe-box" class="hidden bg-gradient-to-r from-tea-soft to-amber-50 rounded-2xl p-4 border border-amber-300 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-tea-primary flex items-center gap-1.5">
+                                <i data-lucide="timer" class="w-4 h-4 text-tea-gold"></i> Công thức pha trà chuẩn vị 30 giây
+                            </span>
+                            <span class="text-[10px] font-bold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">Lá trà +0.35 cm • Đã đồng bộ!</span>
+                        </div>
+                        <p id="brew-recipe-text" class="text-xs text-stone-700 leading-relaxed"></p>
+                    </div>
                 </section>
 
                 <!-- ------------------------------------------------------------- -->
-                <!-- TAB 3: KHO >100 ĐẶC SẢN & TỦ SÁCH 36+ ĐẦU SÁCH                -->
+                <!-- TAB 3: ĐẶC SẢN & SÁCH (108 ĐẶC SẢN + TỦ SÁCH LẬT 3D)          -->
                 <!-- ------------------------------------------------------------- -->
-                <section id="panel-library" class="tab-content bg-white rounded-3xl p-5 shadow-sm border border-emerald-100 space-y-4">
-                    <!-- Nút chuyển nhanh giữa Kho Đặc Sản & Tủ Sách -->
-                    <div class="flex items-center justify-between gap-2 bg-tea-cream p-1.5 rounded-2xl border border-emerald-100">
-                        <button onclick="switchSubLib('foods')" id="sub-btn-foods" class="flex-1 py-2 rounded-xl text-xs font-extrabold bg-tea-primary text-white shadow-sm transition">
-                            🍲 Kho Đặc Sản (106 món)
-                        </button>
-                        <button onclick="switchSubLib('books')" id="sub-btn-books" class="flex-1 py-2 rounded-xl text-xs font-bold text-stone-600 hover:bg-tea-soft transition">
-                            📖 Tủ Sách Thưởng Trà (36 đầu sách)
-                        </button>
+                <section id="panel-catalog" class="tab-content bg-white rounded-3xl p-5 shadow-sm border border-emerald-100 space-y-4">
+                    <div class="flex gap-2 border-b border-emerald-100 pb-3">
+                        <button onclick="switchCatalogSub('books')" id="sub-btn-books" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-tea-primary text-white transition">📖 Tủ Sách Lật 3D (28 đầu sách)</button>
+                        <button onclick="switchCatalogSub('foods')" id="sub-btn-foods" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-tea-soft text-tea-primary transition">🍲 108 Đặc Sản 34 Tỉnh Thành</button>
                     </div>
 
-                    <!-- Phân hệ A: Kho Đặc Sản -->
-                    <div id="sub-foods" class="space-y-3">
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            <input type="text" id="food-search" oninput="renderFoodsList()" placeholder="Tìm tên món, tỉnh..." class="bg-tea-cream border border-emerald-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-tea-primary">
-                            <select id="food-region-filter" onchange="renderFoodsList()" class="bg-tea-cream border border-emerald-200 rounded-xl px-3 py-2 text-xs font-semibold">
-                                <option value="all">Tất cả 3 Miền</option>
-                                <option value="Bắc Bộ">Miền Bắc</option>
-                                <option value="Trung Bộ">Miền Trung</option>
-                                <option value="Nam Bộ">Miền Nam</option>
-                            </select>
-                            <select id="food-province-filter" onchange="renderFoodsList()" class="bg-tea-cream border border-emerald-200 rounded-xl px-3 py-2 text-xs font-semibold"></select>
+                    <!-- Sub-tab Sách -->
+                    <div id="catalog-sub-books" class="space-y-3">
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-[11px] text-amber-900">
+                            <strong>Bản quyền 100%:</strong> 8 tác phẩm <em>Public Domain & CC BY-SA 4.0</em> đọc trực tiếp dạng <strong>Sách Lật 3D (tự đọc sau 5 phút)</strong>; 20 sách hiện đại chỉ giới thiệu ngắn & khuyến khích mua chính hãng.
                         </div>
-                        <div id="foods-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[480px] overflow-y-auto pr-1"></div>
-                    </div>
-
-                    <!-- Phân hệ B: Tủ Sách -->
-                    <div id="sub-books" class="hidden space-y-3">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <select id="book-age-filter" onchange="renderBooksList()" class="bg-tea-cream border border-indigo-200 rounded-xl px-3 py-2 text-xs font-semibold"></select>
-                            <select id="book-mood-filter" onchange="renderBooksList()" class="bg-tea-cream border border-indigo-200 rounded-xl px-3 py-2 text-xs font-semibold"></select>
+                            <select id="eb-age-filter" onchange="renderCatalogBooks()" class="bg-tea-cream border border-indigo-200 rounded-xl px-3 py-2 text-xs font-semibold"></select>
+                            <select id="eb-mood-filter" onchange="renderCatalogBooks()" class="bg-tea-cream border border-indigo-200 rounded-xl px-3 py-2 text-xs font-semibold"></select>
                         </div>
-                        <div id="books-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[480px] overflow-y-auto pr-1"></div>
+                        <div class="text-xs font-extrabold text-emerald-800 uppercase">Nhóm A: Sách Lật 3D Đọc Trực Tiếp Miễn Phí (8 tác phẩm)</div>
+                        <div id="ebooks-public-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                        <div class="text-xs font-extrabold text-amber-800 uppercase pt-2 border-t border-stone-100">Nhóm B: Sách Hiện Đại Có Bản Quyền (20 tác phẩm giới thiệu)</div>
+                        <div id="ebooks-copyright-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[280px] overflow-y-auto pr-1"></div>
+                    </div>
+
+                    <!-- Sub-tab Đặc sản -->
+                    <div id="catalog-sub-foods" class="hidden space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input type="text" id="food-search" oninput="renderCatalogFoods()" placeholder="Tìm món (VD: Bánh bò, Cơm tấm...)" class="bg-tea-cream border border-emerald-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-tea-primary">
+                            <select id="food-province-filter" onchange="renderCatalogFoods()" class="bg-tea-cream border border-emerald-200 rounded-xl px-3 py-2 text-xs font-semibold"></select>
+                        </div>
+                        <div id="foods-count-label" class="text-[11px] font-semibold text-stone-500"></div>
+                        <div id="foods-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[460px] overflow-y-auto pr-1"></div>
                     </div>
                 </section>
 
                 <!-- ------------------------------------------------------------- -->
-                <!-- TAB 4: THỐNG KÊ & XẾP HẠNG (NGÀY / TUẦN / THÁNG / NĂM)        -->
+                <!-- TAB 4: THỐNG KÊ (XẾP HẠNG + CHIẾN LƯỢC 3 NHÀ + XUẤT CSV)      -->
                 <!-- ------------------------------------------------------------- -->
                 <section id="panel-stats" class="tab-content space-y-4">
-                    <!-- Bảng xếp hạng 3 hạng mục -->
                     <div class="bg-white rounded-3xl p-5 shadow-sm border border-emerald-100 space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <h3 class="text-sm font-extrabold text-tea-primary flex items-center gap-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-sm font-extrabold text-tea-primary flex items-center gap-1.5">
                                 <i data-lucide="trophy" class="w-4 h-4 text-tea-gold"></i>
-                                Bảng Xếp Hạng Top Trà • Đặc Sản • Sách
+                                Xếp Hạng Cộng Đồng (Từ Google Sheets)
                             </h3>
-                            <div class="inline-flex bg-tea-cream p-1 rounded-xl border border-emerald-100">
-                                <button onclick="setRankPeriod('day')" data-period="day" class="period-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-tea-primary text-white">Ngày</button>
-                                <button onclick="setRankPeriod('week')" data-period="week" class="period-btn px-3 py-1 rounded-lg text-[11px] font-semibold text-stone-600">Tuần</button>
-                                <button onclick="setRankPeriod('month')" data-period="month" class="period-btn px-3 py-1 rounded-lg text-[11px] font-semibold text-stone-600">Tháng</button>
-                                <button onclick="setRankPeriod('year')" data-period="year" class="period-btn px-3 py-1 rounded-lg text-[11px] font-semibold text-stone-600">Năm</button>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <div class="inline-flex bg-tea-cream p-1 rounded-xl border border-emerald-100">
+                                    <button onclick="setRankPeriod('day')" data-period="day" class="period-btn px-2 py-1 rounded-lg text-[10px] font-bold bg-tea-primary text-white">Ngày</button>
+                                    <button onclick="setRankPeriod('week')" data-period="week" class="period-btn px-2 py-1 rounded-lg text-[10px] font-semibold text-stone-600">Tuần</button>
+                                    <button onclick="setRankPeriod('month')" data-period="month" class="period-btn px-2 py-1 rounded-lg text-[10px] font-semibold text-stone-600">Tháng</button>
+                                    <button onclick="setRankPeriod('year')" data-period="year" class="period-btn px-2 py-1 rounded-lg text-[10px] font-semibold text-stone-600">Năm 2026</button>
+                                </div>
+                                <button onclick="exportStatsCSV()" class="px-2.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold flex items-center gap-1 transition">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Xuất .CSV
+                                </button>
                             </div>
                         </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                            <div class="bg-tea-soft/60 rounded-2xl p-3.5 border border-emerald-100">
-                                <div class="text-xs font-extrabold text-tea-primary mb-2">🍵 Top Trà</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="bg-tea-soft/60 rounded-2xl p-3 border border-emerald-100">
+                                <div class="text-xs font-extrabold text-tea-primary mb-2">🍵 Top Trà Việt</div>
                                 <div id="rank-tea" class="space-y-2"></div>
                             </div>
-                            <div class="bg-amber-50/70 rounded-2xl p-3.5 border border-amber-100">
+                            <div class="bg-amber-50/70 rounded-2xl p-3 border border-amber-100">
                                 <div class="text-xs font-extrabold text-amber-800 mb-2">🍲 Top Đặc Sản</div>
                                 <div id="rank-food" class="space-y-2"></div>
                             </div>
-                            <div class="bg-indigo-50/70 rounded-2xl p-3.5 border border-indigo-100">
-                                <div class="text-xs font-extrabold text-indigo-800 mb-2">📖 Top Sách</div>
+                            <div class="bg-indigo-50/70 rounded-2xl p-3 border border-indigo-100">
+                                <div class="text-xs font-extrabold text-indigo-800 mb-2">📖 Top Sách Đọc</div>
                                 <div id="rank-book" class="space-y-2"></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Biểu đồ thanh 34 tỉnh thành -->
-                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-emerald-100">
-                        <div class="flex items-center justify-between mb-3">
-                            <h3 class="text-sm font-extrabold text-tea-primary flex items-center gap-2">
-                                <i data-lucide="map-pin" class="w-4 h-4 text-tea-gold"></i>
-                                Người Dùng Theo 34 Tỉnh Thành
-                            </h3>
-                            <span id="active-provinces-count" class="text-[11px] font-bold bg-tea-soft text-tea-primary px-2.5 py-0.5 rounded-full">0/34 tỉnh</span>
-                        </div>
-                        <div id="province-bars" class="space-y-2.5"></div>
-                    </div>
-
-                    <!-- Nhật ký Live -->
-                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-emerald-100">
-                        <h3 class="text-sm font-extrabold text-tea-primary mb-3 flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-                            Đang Uống Trà Gì • Đọc Sách Gì (Live)
+                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-emerald-100 space-y-3">
+                        <h3 class="text-sm font-extrabold text-tea-primary font-serif flex items-center gap-2">
+                            <i data-lucide="compass" class="w-4 h-4 text-tea-gold"></i>
+                            Phân Tích Chiến Lược 3 Nhà Dựa Trên Kích Thước Lá Trà (cm)
                         </h3>
-                        <div id="live-feed-list" class="space-y-2 max-h-[220px] overflow-y-auto pr-1"></div>
+                        <div class="grid grid-cols-3 gap-1.5 bg-tea-cream p-1 rounded-2xl border border-emerald-100">
+                            <button onclick="switchStakeholder('gov')" data-sh="gov" class="sh-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-tea-primary text-white transition">🏛️ Nhà Nước</button>
+                            <button onclick="switchStakeholder('biz')" data-sh="biz" class="sh-btn py-2 px-2 rounded-xl text-[11px] font-semibold text-stone-600 hover:bg-tea-soft transition">🏭 Nhà Sản Xuất</button>
+                            <button onclick="switchStakeholder('user')" data-sh="user" class="sh-btn py-2 px-2 rounded-xl text-[11px] font-semibold text-stone-600 hover:bg-tea-soft transition">🌿 Người Tiêu Dùng</button>
+                        </div>
+                        <div id="stakeholder-panel" class="bg-tea-cream/70 rounded-2xl p-4 border border-emerald-100 text-xs space-y-3"></div>
                     </div>
                 </section>
 
                 <!-- ------------------------------------------------------------- -->
-                <!-- TAB 5: CHẬU CÂY TỰ HỦY MINI (KINH TẾ TUẦN HOÀN)               -->
+                <!-- TAB 5: CHẬU XANH (KINH TẾ TUẦN HOÀN + QR PHYGITAL)            -->
                 <!-- ------------------------------------------------------------- -->
                 <section id="panel-green" class="tab-content bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-emerald-100 space-y-5">
                     <div class="bg-gradient-to-br from-tea-dark to-tea-primary text-white rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-4">
                         <div class="w-24 h-24 shrink-0 bg-white/15 rounded-2xl p-2 border border-white/25 flex items-center justify-center">
-                            <svg viewBox="0 0 100 100" class="w-full h-full">
-                                <ellipse cx="50" cy="36" rx="10" ry="18" fill="#4ade80"/>
-                                <ellipse cx="36" cy="42" rx="9" ry="15" transform="rotate(-30 36 42)" fill="#22c55e"/>
-                                <ellipse cx="64" cy="42" rx="9" ry="15" transform="rotate(30 64 42)" fill="#22c55e"/>
-                                <line x1="72" y1="52" x2="79" y2="25" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
-                                <path d="M79 25 Q93 20 89 34 Q82 37 79 25 Z" fill="#fbbf24"/>
-                                <path d="M22 52 L78 52 L70 88 Q68 94 60 94 L40 94 Q32 94 30 88 Z" fill="#d6b48c" stroke="#a17a52" stroke-width="2"/>
-                                <rect x="18" y="47" width="64" height="9" rx="4.5" fill="#e5c8a3" stroke="#a17a52" stroke-width="2"/>
-                                <circle cx="40" cy="70" r="3" fill="#292524"/>
-                                <circle cx="60" cy="70" r="3" fill="#292524"/>
-                                <circle cx="34" cy="74" r="3.5" fill="#fda4af" opacity="0.75"/>
-                                <circle cx="66" cy="74" r="3.5" fill="#fda4af" opacity="0.75"/>
-                                <path d="M45 73 Q50 79 55 73" fill="none" stroke="#292524" stroke-width="2.5" stroke-linecap="round"/>
+                            <svg viewBox="0 0 110 110" class="w-full h-full">
+                                <ellipse cx="55" cy="36" rx="10" ry="18" fill="#4ade80"/>
+                                <ellipse cx="40" cy="43" rx="9" ry="15" transform="rotate(-32 40 43)" fill="#22c55e"/>
+                                <ellipse cx="70" cy="43" rx="9" ry="15" transform="rotate(32 70 43)" fill="#22c55e"/>
+                                <path d="M24 54 L86 54 L78 92 Q76 98 68 98 L42 98 Q34 98 32 92 Z" fill="#d6b48c" stroke="#a17a52" stroke-width="2"/>
+                                <rect x="20" y="49" width="70" height="9" rx="4.5" fill="#e5c8a3" stroke="#a17a52" stroke-width="2"/>
+                                <circle cx="44" cy="72" r="3.2" fill="#292524"/><circle cx="66" cy="72" r="3.2" fill="#292524"/>
+                                <circle cx="37" cy="77" r="4" fill="#fda4af" opacity="0.8"/><circle cx="73" cy="77" r="4" fill="#fda4af" opacity="0.8"/>
+                                <path d="M50 76 Q55 82 60 76" fill="none" stroke="#292524" stroke-width="2.5" stroke-linecap="round"/>
                             </svg>
                         </div>
                         <div>
-                            <span class="inline-block bg-tea-amber text-tea-dark text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase mb-1">Kinh tế tuần hoàn • Phygital</span>
+                            <span class="inline-block bg-tea-amber text-tea-night text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase mb-1">Nhóm 3 • Kinh tế tuần hoàn</span>
                             <h2 class="text-lg font-extrabold font-serif">Chậu Trồng Cây Tự Hủy Mini Từ Bã Trà</h2>
                             <p class="text-xs text-emerald-100 mt-1 leading-relaxed">
-                                Tái chế bã trà + xơ dừa + hồ tinh bột thành chậu mini vẽ chibi dễ thương, cắm kèm thẻ lá trà in mã QR dẫn về Nhật ký Xanh & Bản đồ Vị Xanh Việt.
+                                Phối trộn 50% bã trà + 30% xơ dừa/vỏ trấu + 20% hồ tinh bột, phủ sáp ong tự nhiên, vẽ mặt chibi và cắm thẻ lá trà in mã QR Phygital kết nối trực tiếp lên Web.
                             </p>
                         </div>
                     </div>
 
-                    <!-- Công thức phối trộn chuẩn -->
-                    <div class="grid grid-cols-3 gap-2.5 text-center text-xs">
-                        <div class="bg-tea-cream p-3 rounded-2xl border border-emerald-100">
-                            <div class="text-lg font-extrabold text-tea-primary">50%</div>
-                            <div class="font-bold text-stone-700">Bã trà sấy khô</div>
-                            <div class="text-[10px] text-stone-500">Giàu dinh dưỡng hữu cơ</div>
+                    <div class="bg-tea-soft/70 rounded-2xl p-4 border border-emerald-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-extrabold text-tea-primary">Công Cụ Tính Tác Động ESG & Tài Chính</h3>
+                            <span id="pot-slider-val" class="text-sm font-extrabold bg-tea-primary text-white px-3 py-0.5 rounded-full">500 chậu</span>
                         </div>
-                        <div class="bg-tea-cream p-3 rounded-2xl border border-emerald-100">
-                            <div class="text-lg font-extrabold text-tea-gold">30%</div>
-                            <div class="font-bold text-stone-700">Xơ dừa / Trấu</div>
-                            <div class="text-[10px] text-stone-500">Tạo khung bền, thoát nước</div>
-                        </div>
-                        <div class="bg-tea-cream p-3 rounded-2xl border border-emerald-100">
-                            <div class="text-lg font-extrabold text-emerald-600">20%</div>
-                            <div class="font-bold text-stone-700">Tinh bột tự nhiên</div>
-                            <div class="text-[10px] text-stone-500">Kết dính sinh học an toàn</div>
+                        <input type="range" id="pot-slider" min="50" max="5000" step="50" value="500" oninput="calcGreenImpact()" class="w-full accent-emerald-700 cursor-pointer">
+                        <div class="grid grid-cols-3 gap-2.5 text-center">
+                            <div class="bg-white rounded-xl p-2.5 border border-emerald-100"><div id="impact-tea" class="text-sm font-extrabold text-tea-primary">25,000 g</div><div class="text-[10px] text-stone-500">Bã trà tái chế</div></div>
+                            <div class="bg-white rounded-xl p-2.5 border border-emerald-100"><div id="impact-plastic" class="text-sm font-extrabold text-tea-gold">500 chậu</div><div class="text-[10px] text-stone-500">Chậu nhựa loại bỏ</div></div>
+                            <div class="bg-white rounded-xl p-2.5 border border-emerald-100"><div id="impact-co2" class="text-sm font-extrabold text-emerald-600">35.0 kg</div><div class="text-[10px] text-stone-500">CO₂ tiết giảm</div></div>
                         </div>
                     </div>
 
-                    <!-- Mô phỏng quét mã QR Nhật ký Xanh -->
-                    <div class="bg-tea-soft/70 rounded-2xl p-4 border border-emerald-200 space-y-3">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="text-sm font-extrabold text-tea-primary flex items-center gap-1.5">
-                                <i data-lucide="qr-code" class="w-4 h-4 text-tea-gold"></i> Mô phỏng Quét Mã QR "Nhật Ký Xanh"
-                            </h3>
-                            <button onclick="simulateQRScan()" class="px-3 py-1.5 rounded-xl bg-tea-primary hover:bg-tea-dark text-white text-xs font-bold transition">
-                                Quét thử mã QR
-                            </button>
+                    <div class="bg-amber-50/70 rounded-2xl p-4 border border-amber-200 flex flex-col sm:flex-row items-center gap-4">
+                        <div class="w-24 h-24 bg-white p-1.5 rounded-xl border border-amber-300 shrink-0 flex items-center justify-center">
+                            <img id="phygital-qr-img" alt="QR Vị Xanh Việt" class="w-full h-full object-contain rounded" onerror="this.style.display='none';">
                         </div>
-                        <div id="qr-result-box" class="bg-white rounded-xl p-3 border border-emerald-100 text-xs text-stone-600 space-y-1">
-                            <p class="font-bold text-tea-primary">🌱 Mã chậu mẫu: VXV-BM2026-001</p>
-                            <p>• Tái chế từ <strong>50g bã trà Ô Long Cầu Đất</strong> • Giảm 1 chậu nhựa dùng 1 lần.</p>
-                            <p>• Vòng đời: Trồng sen đá 3–6 tháng → Chôn nguyên chậu xuống đất → Tự hủy sau 30–60 ngày thành phân bón.</p>
+                        <div class="space-y-1.5 text-center sm:text-left">
+                            <div class="text-xs font-extrabold text-amber-900">Thẻ Mã QR Phygital Cắm Chậu Cây Mini</div>
+                            <p class="text-[11px] text-stone-600">Quét mã để mở trang web, thắp đèn đọc sách và đồng bộ dữ liệu lên Google Sheets của dự án.</p>
+                            <button onclick="copyWebLink()" class="px-3.5 py-1.5 rounded-xl bg-tea-primary hover:bg-tea-dark text-white text-[11px] font-bold transition">
+                                Sao chép đường link Web
+                            </button>
                         </div>
                     </div>
                 </section>
             </div>
 
             <!-- ================================================================= -->
-            <!-- CỘT PHẢI (45% STICKY): BẢN ĐỒ VIỆT NAM (OPENSTREETMAP + ESRI)     -->
+            <!-- CỘT PHẢI (45% STICKY): BẢN ĐỒ ĐÊM CANVAS 2D + SVG TƯƠNG TÁC       -->
             <!-- ================================================================= -->
             <aside class="w-full lg:w-[45%] lg:sticky lg:top-3">
-                <div class="bg-white rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col">
-                    <!-- Thanh điều khiển bản đồ -->
-                    <div class="px-4 py-3 bg-tea-soft/80 border-b border-emerald-100 space-y-2">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="map" class="w-4 h-4 text-tea-primary"></i>
-                                <h2 class="text-xs sm:text-sm font-extrabold text-tea-primary">Bản Đồ 12 Vùng Trà Việt Nam</h2>
-                            </div>
-                            <!-- Nút chuyển đổi OpenStreetMap / Vệ tinh Esri -->
-                            <button id="basemap-toggle-btn" onclick="toggleBaseMap()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 text-tea-primary border border-emerald-300 text-[11px] font-bold flex items-center gap-1 shadow-sm transition">
-                                <i data-lucide="satellite" class="w-3.5 h-3.5 text-tea-gold"></i>
-                                <span id="basemap-label">Chế độ Vệ tinh</span>
-                            </button>
-                        </div>
+                <div id="map-art-container" class="relative rounded-3xl overflow-hidden shadow-2xl border border-amber-400/35 bg-[#051022] text-white">
 
-                        <!-- Bộ lọc nhanh theo miền -->
-                        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                            <button onclick="filterMap('all')" data-mapfilter="all" class="map-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-tea-primary text-white transition">Tất cả (12)</button>
-                            <button onclick="filterMap('lam-dong')" data-mapfilter="lam-dong" class="map-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white text-tea-primary border border-emerald-200">Lâm Đồng</button>
-                            <button onclick="filterMap('tay-nguyen')" data-mapfilter="tay-nguyen" class="map-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white text-tea-primary border border-emerald-200">Tây Nguyên</button>
-                            <button onclick="filterMap('mien-bac')" data-mapfilter="mien-bac" class="map-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white text-tea-primary border border-emerald-200">Miền Bắc</button>
+                    <!-- Thanh tiêu đề & Bộ lọc bản đồ -->
+                    <div class="px-3.5 pt-3 pb-2 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#040d1c]/80 backdrop-blur-sm relative z-20">
+                        <div>
+                            <h2 class="font-serif text-xs sm:text-sm font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-emerald-300">
+                                THẮP ĐÈN ĐỌC SÁCH & 12 VÙNG TRÀ VIỆT
+                            </h2>
+                            <div class="flex items-center gap-3 text-[10px] text-amber-100/80 mt-0.5">
+                                <span>✨ <strong id="map-lights-count" class="text-amber-300">0</strong> đèn sáng</span>
+                                <span>🍃 <strong class="text-emerald-300">12</strong> lá trà (đo theo cm)</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button onclick="setMapRegionFilter('all')" data-mrf="all" class="mrf-btn px-2 py-1 rounded-lg text-[10px] font-bold bg-amber-500/30 text-amber-200 border border-amber-400/50">Tất cả</button>
+                            <button onclick="setMapRegionFilter('lam-dong')" data-mrf="lam-dong" class="mrf-btn px-2 py-1 rounded-lg text-[10px] font-semibold bg-white/5 text-stone-300 border border-white/10">Lâm Đồng</button>
+                            <button onclick="setMapRegionFilter('mien-bac')" data-mrf="mien-bac" class="mrf-btn px-2 py-1 rounded-lg text-[10px] font-semibold bg-white/5 text-stone-300 border border-white/10">Miền Bắc</button>
+                            <button onclick="toggleFullscreenMap()" title="Xem Toàn Màn Hình" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-200 border border-white/15">
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Khung bản đồ Leaflet -->
-                    <div class="relative w-full h-[460px] lg:h-[calc(100vh-155px)] min-h-[460px]">
-                        <div id="vietnam-map" class="w-full h-full z-10"></div>
+                    <!-- Sân khấu kết hợp Canvas 2D độ phân giải cao + SVG Tương tác -->
+                    <div id="map-stage" class="relative w-full h-[550px] sm:h-[610px] lg:h-[calc(100vh-145px)] min-h-[530px] flex items-center justify-center overflow-hidden select-none bg-[#051022]">
+                        <div class="relative w-full h-full max-w-[600px] max-h-[660px] aspect-[600/660]">
+                            <!-- Lớp 1: HTML5 Canvas 2D vẽ bầu trời đêm, dải đèn chữ S vàng ấm, tiểu cảnh đèn bàn & sách -->
+                            <canvas id="vietnam-art-canvas" class="absolute inset-0 w-full h-full block"></canvas>
 
-                        <!-- Hộp trạng thái góc bản đồ -->
-                        <div class="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-[300px] z-[400] bg-white/95 backdrop-blur-md rounded-2xl p-3 shadow-lg border border-emerald-200">
-                            <div class="text-[11px] font-extrabold text-tea-primary flex items-center gap-1.5 mb-0.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-tea-amber shadow-[0_0_8px_#fbbf24]"></span>
-                                <span id="map-lit-summary">12/12 vùng trà đang phát sáng</span>
+                            <!-- Lớp 2: SVG Tương tác khớp tuyệt đối hệ tọa độ địa lý (viewBox 0 0 600 660) -->
+                            <svg id="vietnam-interactive-svg" viewBox="0 0 600 660" class="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+                                        <stop offset="35%" stop-color="#fde68a" stop-opacity="0.95"/>
+                                        <stop offset="70%" stop-color="#f59e0b" stop-opacity="0.4"/>
+                                        <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
+                                        <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                                        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                                    </filter>
+                                </defs>
+                                <g id="svg-sovereignty-labels"></g>
+                                <g id="svg-arcs-layer"></g>
+                                <g id="svg-lights-layer"></g>
+                                <g id="svg-tea-layer"></g>
+                                <g id="svg-float-cm-layer"></g>
+                            </svg>
+                        </div>
+
+                        <!-- Tooltip chi tiết -->
+                        <div id="map-tooltip" class="hidden absolute z-30 max-w-[240px] bg-[#061326]/95 backdrop-blur-md text-white rounded-2xl p-3 border border-amber-400/50 shadow-2xl pointer-events-none text-xs">
+                            <div id="tt-badge" class="text-[10px] font-extrabold uppercase text-amber-300 mb-0.5"></div>
+                            <div id="tt-title" class="font-bold text-sm text-white leading-snug"></div>
+                            <div id="tt-body" class="text-[11px] text-emerald-100/90 mt-1 space-y-0.5"></div>
+                        </div>
+
+                        <!-- Chú giải 4 cấp độ kích thước lá trà (cm) -->
+                        <div class="absolute bottom-3 left-3 z-20 bg-[#061326]/85 backdrop-blur px-3 py-2 rounded-xl border border-white/15 text-[10px] text-amber-100/90 space-y-0.5">
+                            <div class="font-bold text-emerald-300 uppercase text-[9px]">4 Cấp Độ Lá Trà (cm)</div>
+                            <div class="grid grid-cols-2 gap-x-2">
+                                <span>🌱 &lt;4cm: Mầm non</span>
+                                <span>🌿 4–6cm: Đâm chồi</span>
+                                <span>🍃 6–9cm: Xum xuê</span>
+                                <span>🌳 &gt;9cm: Cổ thụ</span>
                             </div>
-                            <p id="map-latest-checkin" class="text-[11px] text-stone-600 leading-snug line-clamp-2">
-                                Chạm vào ánh đèn vàng để xem chi tiết vùng trà và chỉ đường Google Maps.
-                            </p>
                         </div>
                     </div>
                 </div>
@@ -527,695 +563,1121 @@
     </main>
 
     <!-- ========================================================================= -->
-    <!-- 4. KHUNG CHỪA SẴN CHÂN TRANG (FOOTER SLOT)                                -->
+    <!-- 4. MODAL SÁCH LẬT 3D (FLIPBOOK) + TỰ ĐỌC SAU 5 PHÚT & TEST NHANH 5 GIÂY   -->
+    <!-- ========================================================================= -->
+    <div id="flipbook-modal" class="hidden fixed inset-0 z-[9998] bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
+        <div id="flipbook-box" class="w-full max-w-4xl max-h-[92vh] rounded-3xl overflow-hidden shadow-2xl border border-amber-300/50 flex flex-col bg-[#faf5e6] text-stone-800 transition-colors">
+            <!-- Thanh công cụ Flipbook -->
+            <div class="px-4 py-3 border-b border-black/10 flex flex-wrap items-center justify-between gap-2 bg-black/5">
+                <div class="min-w-0">
+                    <div id="fb-license" class="text-[10px] font-extrabold uppercase text-emerald-700"></div>
+                    <h3 id="fb-title" class="text-sm sm:text-base font-extrabold font-serif truncate"></h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span id="fb-countdown-badge" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-extrabold border border-amber-300">⏳ Tự đọc sau: 05:00</span>
+                    <button onclick="testFastAutoRead()" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold transition">⚡ Test nhanh 5 giây</button>
+                    <button onclick="toggleSpeechNow()" id="btn-speech-toggle" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">🔊 Đọc ngay</button>
+                    <button onclick="changeFbFont(-1)" class="px-2 py-1 rounded-lg bg-black/10 hover:bg-black/20 text-xs font-bold">A-</button>
+                    <button onclick="changeFbFont(1)" class="px-2 py-1 rounded-lg bg-black/10 hover:bg-black/20 text-xs font-bold">A+</button>
+                    <button onclick="setFbTheme('sepia')" title="Giấy vàng" class="w-5 h-5 rounded-full bg-[#faf5e6] border-2 border-amber-500"></button>
+                    <button onclick="setFbTheme('light')" title="Nền sáng" class="w-5 h-5 rounded-full bg-white border-2 border-stone-400"></button>
+                    <button onclick="setFbTheme('night')" title="Nền đêm" class="w-5 h-5 rounded-full bg-[#0b1b30] border-2 border-amber-300"></button>
+                    <button onclick="closeFlipbook()" class="ml-1 px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Đóng</button>
+                </div>
+            </div>
+
+            <!-- Sân khấu Sách Lật 2 trang 3D -->
+            <div class="flipbook-scene flex-1 overflow-y-auto p-4 sm:p-6">
+                <div id="fb-spread" class="flip-spread grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0 rounded-2xl overflow-hidden border border-amber-900/20 shadow-inner min-h-[340px]">
+                    <div id="fb-page-left" class="p-5 sm:p-7 md:border-r border-amber-900/15 font-serif leading-relaxed whitespace-pre-line" style="font-size: 16px;"></div>
+                    <div id="fb-page-right" class="p-5 sm:p-7 font-serif leading-relaxed whitespace-pre-line" style="font-size: 16px;"></div>
+                </div>
+            </div>
+
+            <!-- Điều hướng lật trang -->
+            <div class="px-5 py-3 border-t border-black/10 bg-black/5 flex items-center justify-between gap-2 text-xs">
+                <button onclick="flipPage(-1)" class="px-4 py-2 rounded-xl bg-tea-primary hover:bg-tea-dark text-white font-bold transition">◀ Trang trước</button>
+                <span id="fb-page-indicator" class="font-bold opacity-80">Trang 1–2 / 4</span>
+                <button onclick="flipPage(1)" class="px-4 py-2 rounded-xl bg-tea-primary hover:bg-tea-dark text-white font-bold transition">Trang sau ▶</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 5. KHUNG CHỜ CHÂN TRANG (FOOTER SLOT)                                     -->
     <!-- ========================================================================= -->
     <footer id="custom-footer-slot" class="mt-8 bg-white border-t-2 border-dashed border-emerald-300/80">
-        <div class="max-w-[1440px] mx-auto px-4 py-6">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-center text-xs text-stone-600">
+        <div class="max-w-[1460px] mx-auto px-4 py-5">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center text-xs text-stone-600">
                 <div>
-                    <div class="font-extrabold text-tea-primary uppercase tracking-wider mb-1">KHUNG CHỪA SẴN CHÂN TRANG (FOOTER SLOT)</div>
-                    <p><strong>Đơn vị:</strong> Trường THPT Bình Mỹ – An Giang</p>
-                    <p><strong>Giáo viên hướng dẫn:</strong> Thầy Nguyễn Văn Hòa</p>
+                    <div class="font-extrabold text-tea-primary uppercase tracking-wider mb-1">Đơn vị: Trường THPT Bình Mỹ – An Giang</div>
+                    <p><strong>Giáo viên hướng dẫn:</strong> Thầy Võ Thanh Hoà • Dự án Khởi nghiệp Sáng tạo <strong>Vị Xanh Việt – GenTea 2026</strong>.</p>
                 </div>
                 <div>
-                    <p><strong>Nhóm tác giả dự thi:</strong> [Điền họ tên các học sinh thành viên]</p>
-                    <p><strong>Kho tư liệu Google Drive:</strong> <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="text-tea-primary font-bold underline">Mở thư mục tư liệu 5TB</a></p>
+                    <p class="font-bold text-emerald-800 mb-0.5">Chủ quyền & Bản quyền:</p>
+                    <p class="text-[11px] leading-relaxed">Bản đồ khẳng định chủ quyền Quần đảo Hoàng Sa (TP. Đà Nẵng) và Quần đảo Trường Sa (Tỉnh Khánh Hòa). Tủ sách tuân thủ 100% luật bản quyền (Public Domain & CC BY-SA 4.0).</p>
                 </div>
-                <div class="md:text-right">
-                    <div class="font-bold text-tea-primary">Dự án khởi nghiệp sáng tạo GenTea 2026</div>
-                    <div class="text-stone-400 mt-0.5">© 2026 Vị Xanh Việt – Bản quyền thuộc nhóm dự thi</div>
+                <div class="md:text-right space-y-1">
+                    <div><a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="text-tea-primary font-extrabold underline">📂 Kho Tư liệu Media 5TB Google Drive ↗</a></div>
+                    <div class="text-stone-500">© 2026 Vị Xanh Việt • Đồng bộ thời gian thực Google Sheets</div>
                 </div>
             </div>
         </div>
     </footer>
 
     <!-- ========================================================================= -->
-    <!-- JAVASCRIPT TOÀN BỘ ỨNG DỤNG                                               -->
+    <!-- JAVASCRIPT TOÀN BỘ ỨNG DỤNG & ĐỒNG BỘ GOOGLE SHEETS                       -->
     <!-- ========================================================================= -->
     <script>
-        // 1. 34 TỈNH THÀNH VIỆT NAM SAU SÁP NHẬP
-        const PROVINCES_34 = [
-            "Tuyên Quang", "Cao Bằng", "Lai Châu", "Lào Cai", "Thái Nguyên",
-            "Điện Biên", "Lạng Sơn", "Sơn La", "Phú Thọ", "TP. Hà Nội",
-            "TP. Hải Phòng", "Bắc Ninh", "Quảng Ninh", "Hưng Yên", "Ninh Bình",
-            "Thanh Hóa", "Nghệ An", "Hà Tĩnh", "Quảng Trị", "TP. Huế",
-            "TP. Đà Nẵng", "Quảng Ngãi", "Gia Lai", "Đắk Lắk", "Khánh Hòa",
-            "Lâm Đồng", "Đồng Nai", "Tây Ninh", "TP. Hồ Chí Minh", "Đồng Tháp",
-            "An Giang", "Vĩnh Long", "TP. Cần Thơ", "Cà Mau"
-        ];
+        // =========================================================================
+        // 1. CẤU HÌNH GOOGLE APPS SCRIPT WEB APP URL (ĐỒNG BỘ THỜI GIAN THỰC)
+        // =========================================================================
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyABUE5JzcjXe7A9NVoP9I7ginLILXltdpJbYHjHyaV4cZazOQS8pZ2toq3DHV371Fp/exec";
 
-        // 2. 12 VÙNG TRÀ TRỨ DANH VIỆT NAM
-        const TEA_SPOTS = [
-            { id: 'cau-dat', name: 'Cầu Đất – Đà Lạt (Lâm Đồng)', short: 'Cầu Đất Đà Lạt', region: 'lam-dong', lat: 11.8712, lng: 108.5567, tea: 'Trà Ô Long Kim Tuyên', food: 'Bánh ướt lòng gà Đà Lạt', book: 'Cây Cam Ngọt Của Tôi', history: 'Sở trà Cầu Đất thành lập năm 1927 ở độ cao 1.650m, sở hữu nhà máy chè cổ gần 100 năm tuổi và biển mây Đà Lạt.' },
-            { id: 'bao-loc', name: "Bảo Lộc – Thủ phủ Trà B'Lao (Lâm Đồng)", short: "Bảo Lộc B'Lao", region: 'lam-dong', lat: 11.5480, lng: 107.8077, tea: 'Trà Lài Bảo Lộc', food: 'Bánh tráng nướng Đà Lạt', book: 'Nhà Giả Kim', history: 'Vùng nguyên liệu trà lớn nhất miền Nam trên đất đỏ bazan, trứ danh trà Ô Long và trà ướp hương hoa.' },
-            { id: 'me-linh', name: 'Mê Linh – Lâm Hà (Lâm Đồng)', short: 'Mê Linh Lâm Hà', region: 'lam-dong', lat: 11.8825, lng: 108.3489, tea: 'Trà Ô Long Tứ Quý', food: 'Lẩu gà lá é Đà Lạt', book: 'Tuổi Trẻ Đáng Giá Bao Nhiêu', history: 'Không gian đồi chè xanh mướt ôm trọn triền đồi cao nguyên, điểm dừng chân lý tưởng để thưởng trà và đọc sách.' },
-            { id: 'gia-nghia', name: 'Đồi Chè Gia Nghĩa (Lâm Đồng)', short: 'Gia Nghĩa', region: 'lam-dong', lat: 11.9960, lng: 107.6850, tea: 'Trà Ô Long Cao Nguyên', food: 'Mứt dâu tằm & Hồng treo gió', book: 'Bước Chậm Lại Giữa Thế Gian Vội Vã', history: 'Những triền đồi chè bát ngát phía Tây cao nguyên mang hương vị đậm đà đặc trưng của đất đỏ bazan.' },
-            { id: 'bien-ho', name: 'Biển Hồ Chè (Gia Lai)', short: 'Biển Hồ Gia Lai', region: 'tay-nguyen', lat: 14.0472, lng: 108.0061, tea: 'Trà Đen Tây Nguyên', food: 'Phở khô Gia Lai', book: 'Muôn Kiếp Nhân Sinh', history: 'Đồi chè trăm tuổi gắn liền với hàng thông cổ thụ tuyệt đẹp bên mặt hồ xanh biếc phố núi Pleiku.' },
-            { id: 'tan-cuong', name: 'Tân Cương (Thái Nguyên)', short: 'Tân Cương Thái Nguyên', region: 'mien-bac', lat: 21.5542, lng: 105.7586, tea: 'Trà Xanh Tân Cương', food: 'Bánh chưng Bờ Đậu', book: 'Đắc Nhân Tâm', history: '“Đệ nhất danh trà” Việt Nam nổi tiếng với nước xanh ánh vàng, hương cốm non và vị tiền chát hậu ngọt.' },
-            { id: 'la-bang', name: 'La Bằng – Đại Từ (Thái Nguyên)', short: 'La Bằng Thái Nguyên', region: 'mien-bac', lat: 21.6450, lng: 105.6120, tea: 'Trà Xanh La Bằng', food: 'Nem chua Đại Từ', book: 'Thói Quen Nguyên Tử (Atomic Habits)', history: 'Vùng chè đặc sản nằm dưới chân dãy Tam Đảo mát mẻ quanh năm, nổi bật với các dòng trà đinh thượng hạng.' },
-            { id: 'long-coc', name: 'Đồi Chè Long Cốc (Phú Thọ)', short: 'Long Cốc Phú Thọ', region: 'mien-bac', lat: 21.2245, lng: 105.1258, tea: 'Trà Xanh Búp Tím', food: 'Thịt chua Thanh Sơn', book: 'Sapiens – Lược Sử Loài Người', history: 'Kỳ quan hàng trăm “ốc đảo chè” hình bát úp nối tiếp nhau giữa màn sương sớm vùng đất Tổ Phú Thọ.' },
-            { id: 'moc-chau', name: 'Đồi Chè Trái Tim Mộc Châu (Sơn La)', short: 'Mộc Châu Sơn La', region: 'mien-bac', lat: 20.8480, lng: 104.7250, tea: 'Trà Ô Long Mộc Châu', food: 'Bê chao Mộc Châu', book: 'Tôi Thấy Hoa Vàng Trên Cỏ Xanh', history: 'Biểu tượng du lịch lãng mạn của cao nguyên Tây Bắc với những luống chè tạo hình trái tim xanh mướt.' },
-            { id: 'ta-xua', name: 'Chè Cổ Thụ Tà Xùa (Sơn La)', short: 'Tà Xùa Sơn La', region: 'mien-bac', lat: 21.2750, lng: 104.4550, tea: 'Trà Shan Tuyết Tà Xùa', food: 'Thịt trâu gác bếp', book: 'Hiểu Về Trái Tim', history: 'Quần thể chè Shan Tuyết cổ thụ mọc tự nhiên trên độ cao 1.800m giữa thiên đường săn mây Tà Xùa.' },
-            { id: 'suoi-giang', name: 'Chè Shan Tuyết Suối Giàng (Lào Cai)', short: 'Suối Giàng', region: 'mien-bac', lat: 21.5880, lng: 104.5820, tea: 'Trà Shan Tuyết Suối Giàng', food: 'Xôi ngũ sắc Tây Bắc', book: 'Trà Kinh & Nghệ Thuật Thưởng Trà Việt', history: 'Nơi bảo tồn hàng trăm cây chè tổ hàng trăm năm tuổi gắn với văn hóa thưởng trà của đồng bào Mông.' },
-            { id: 'tay-con-linh', name: 'Tây Côn Lĩnh (Tuyên Quang / Hà Giang)', short: 'Tây Côn Lĩnh', region: 'mien-bac', lat: 22.7750, lng: 104.8150, tea: 'Bạch Trà Shan Tuyết', food: 'Bánh tam giác mạch', book: 'Đường Xưa Mây Trắng', history: 'Vùng bạch trà và hồng trà Shan Tuyết quý hiếm trên dãy núi thiêng quanh năm mây phủ vùng địa đầu Tổ quốc.' }
-        ];
-
-        const TEA_TYPES = [
-            'Trà Ô Long Kim Tuyên', 'Trà Lài Bảo Lộc', 'Trà Xanh Tân Cương', 'Trà Xanh La Bằng',
-            'Trà Shan Tuyết Suối Giàng', 'Trà Sen Tây Hồ', 'Trà Ô Long Tứ Quý', 'Bạch Trà Shan Tuyết',
-            'Trà Đen Tây Nguyên', 'Trà Ô Long Mộc Châu', 'Trà Xanh Búp Tím', 'Trà Sen Đồng Tháp',
-            'Trà Shan Tuyết Tà Xùa', 'Trà Ô Long Cao Nguyên'
-        ];
-
-        const MOODS = [
-            'Tỉnh táo học bài',
-            'Thư giãn cuối ngày',
-            'Giải nhiệt sáng tạo',
-            'Hoài niệm sâu lắng'
-        ];
-
-        const AGE_GROUPS = [
-            'Thiếu niên / Học sinh',
-            'Gen Z / Sinh viên',
-            'Người đi làm / Trung niên'
-        ];
-
-        // 3. KHO 106 MÓN ĐẶC SẢN VÙNG MIỀN VIỆT NAM
-        const RAW_FOODS = [
-            ["Thắng cố Hà Giang", "Tuyên Quang", "Bắc Bộ", "Trà Shan Tuyết Tà Xùa"],
-            ["Bánh tam giác mạch", "Tuyên Quang", "Bắc Bộ", "Bạch Trà Shan Tuyết"],
-            ["Bánh gai Chiêm Hóa", "Tuyên Quang", "Bắc Bộ", "Trà Xanh Tân Cương"],
-            ["Vịt quay 7 vị Cao Bằng", "Cao Bằng", "Bắc Bộ", "Trà Ô Long Kim Tuyên"],
-            ["Bánh cuốn canh Cao Bằng", "Cao Bằng", "Bắc Bộ", "Trà Xanh Tân Cương"],
-            ["Hạt dẻ Trùng Khánh", "Cao Bằng", "Bắc Bộ", "Bạch Trà Shan Tuyết"],
-            ["Lợn cắp nách nướng", "Lai Châu", "Bắc Bộ", "Trà Shan Tuyết Suối Giàng"],
-            ["Xôi tím Lai Châu", "Lai Châu", "Bắc Bộ", "Trà Xanh Búp Tím"],
-            ["Cá bống vùi tro", "Lai Châu", "Bắc Bộ", "Trà Shan Tuyết Tà Xùa"],
-            ["Thắng cố Sa Pa", "Lào Cai", "Bắc Bộ", "Trà Shan Tuyết Suối Giàng"],
-            ["Cá hồi vân Sa Pa", "Lào Cai", "Bắc Bộ", "Trà Ô Long Mộc Châu"],
-            ["Xôi ngũ sắc Tây Bắc", "Lào Cai", "Bắc Bộ", "Trà Shan Tuyết Suối Giàng"],
-            ["Bánh chưng Bờ Đậu", "Thái Nguyên", "Bắc Bộ", "Trà Xanh Tân Cương"],
-            ["Cơm lam Định Hóa", "Thái Nguyên", "Bắc Bộ", "Trà Xanh Tân Cương"],
-            ["Nem chua Đại Từ", "Thái Nguyên", "Bắc Bộ", "Trà Xanh La Bằng"],
-            ["Gà nướng mắc khén", "Điện Biên", "Bắc Bộ", "Trà Shan Tuyết Tà Xùa"],
-            ["Xôi nếp nương Điện Biên", "Điện Biên", "Bắc Bộ", "Bạch Trà Shan Tuyết"],
-            ["Pa pỉnh tộp (Cá suối nướng)", "Điện Biên", "Bắc Bộ", "Trà Shan Tuyết Suối Giàng"],
-            ["Vịt quay lá mắc mật", "Lạng Sơn", "Bắc Bộ", "Trà Ô Long Kim Tuyên"],
-            ["Phở chua Lạng Sơn", "Lạng Sơn", "Bắc Bộ", "Trà Xanh Tân Cương"],
-            ["Khâu nhục Lạng Sơn", "Lạng Sơn", "Bắc Bộ", "Trà Đen Tây Nguyên"],
-            ["Bê chao Mộc Châu", "Sơn La", "Bắc Bộ", "Trà Ô Long Mộc Châu"],
-            ["Nậm pịa Sơn La", "Sơn La", "Bắc Bộ", "Trà Shan Tuyết Tà Xùa"],
-            ["Thịt trâu gác bếp", "Sơn La", "Bắc Bộ", "Trà Shan Tuyết Suối Giàng"],
-            ["Thịt chua Thanh Sơn", "Phú Thọ", "Bắc Bộ", "Trà Xanh Búp Tím"],
-            ["Bánh tai Phú Thọ", "Phú Thọ", "Bắc Bộ", "Trà Xanh Tân Cương"],
-            ["Cá lăng Việt Trì", "Phú Thọ", "Bắc Bộ", "Trà Ô Long Mộc Châu"],
-            ["Phở bò Hà Nội", "TP. Hà Nội", "Bắc Bộ", "Trà Sen Tây Hồ"],
-            ["Bún chả Hà Nội", "TP. Hà Nội", "Bắc Bộ", "Trà Xanh Tân Cương"],
-            ["Cốm làng Vòng", "TP. Hà Nội", "Bắc Bộ", "Trà Sen Tây Hồ"],
-            ["Bánh đa cua Hải Phòng", "TP. Hải Phòng", "Bắc Bộ", "Trà Xanh Tân Cương"],
-            ["Bánh mì cay que Hải Phòng", "TP. Hải Phòng", "Bắc Bộ", "Trà Lài Bảo Lộc"],
-            ["Nem cua bể", "TP. Hải Phòng", "Bắc Bộ", "Trà Ô Long Kim Tuyên"],
-            ["Bánh phu thê Đình Bảng", "Bắc Ninh", "Bắc Bộ", "Trà Sen Tây Hồ"],
-            ["Nem Bùi Xá", "Bắc Ninh", "Bắc Bộ", "Trà Xanh Tân Cương"],
-            ["Bánh tẻ làng Chờ", "Bắc Ninh", "Bắc Bộ", "Trà Xanh Búp Tím"],
-            ["Chả mực Hạ Long", "Quảng Ninh", "Bắc Bộ", "Trà Ô Long Kim Tuyên"],
-            ["Bánh gật gù Tiên Yên", "Quảng Ninh", "Bắc Bộ", "Trà Xanh Tân Cương"],
-            ["Sá sùng Quan Lạn", "Quảng Ninh", "Bắc Bộ", "Bạch Trà Shan Tuyết"],
-            ["Bún thang lươn Phố Hiến", "Hưng Yên", "Bắc Bộ", "Trà Sen Tây Hồ"],
-            ["Nhãn lồng Hưng Yên", "Hưng Yên", "Bắc Bộ", "Trà Lài Bảo Lộc"],
-            ["Gà Đông Tảo", "Hưng Yên", "Bắc Bộ", "Trà Ô Long Tứ Quý"],
-            ["Cơm cháy dê núi Ninh Bình", "Ninh Bình", "Bắc Bộ", "Trà Xanh Tân Cương"],
-            ["Gỏi cá nhệch Kim Sơn", "Ninh Bình", "Bắc Bộ", "Trà Ô Long Kim Tuyên"],
-            ["Miến lươn Ninh Bình", "Ninh Bình", "Bắc Bộ", "Trà Xanh Búp Tím"],
-            ["Nem chua Thanh Hóa", "Thanh Hóa", "Trung Bộ", "Trà Xanh Tân Cương"],
-            ["Bánh cuốn Thanh Hóa", "Thanh Hóa", "Trung Bộ", "Trà Lài Bảo Lộc"],
-            ["Chả tôm Thanh Hóa", "Thanh Hóa", "Trung Bộ", "Trà Ô Long Tứ Quý"],
-            ["Cháo lươn xứ Nghệ", "Nghệ An", "Trung Bộ", "Trà Xanh Tân Cương"],
-            ["Bánh mướt Diễn Châu", "Nghệ An", "Trung Bộ", "Trà Lài Bảo Lộc"],
-            ["Nhút Thanh Chương", "Nghệ An", "Trung Bộ", "Trà Xanh Búp Tím"],
-            ["Kẹo cu đơ Hà Tĩnh", "Hà Tĩnh", "Trung Bộ", "Trà Xanh Tân Cương"],
-            ["Bánh bèo Hà Tĩnh", "Hà Tĩnh", "Trung Bộ", "Trà Lài Bảo Lộc"],
-            ["Gỏi cá đục Xuân Nghi", "Hà Tĩnh", "Trung Bộ", "Trà Ô Long Kim Tuyên"],
-            ["Cháo bột cá lóc Quảng Trị", "Quảng Trị", "Trung Bộ", "Trà Xanh Tân Cương"],
-            ["Bánh khoái Quảng Trị", "Quảng Trị", "Trung Bộ", "Trà Ô Long Tứ Quý"],
-            ["Bánh ướt Phương Lang", "Quảng Trị", "Trung Bộ", "Trà Lài Bảo Lộc"],
-            ["Bún bò Huế", "TP. Huế", "Trung Bộ", "Trà Sen Tây Hồ"],
-            ["Cơm hến Huế", "TP. Huế", "Trung Bộ", "Trà Lài Bảo Lộc"],
-            ["Mè xửng Huế", "TP. Huế", "Trung Bộ", "Trà Xanh Tân Cương"],
-            ["Mì Quảng Đà Nẵng", "TP. Đà Nẵng", "Trung Bộ", "Trà Ô Long Kim Tuyên"],
-            ["Bánh tráng cuốn thịt heo", "TP. Đà Nẵng", "Trung Bộ", "Trà Lài Bảo Lộc"],
-            ["Cao lầu Hội An", "TP. Đà Nẵng", "Trung Bộ", "Trà Ô Long Tứ Quý"],
-            ["Don Quảng Ngãi", "Quảng Ngãi", "Trung Bộ", "Trà Xanh Tân Cương"],
-            ["Cá bống sông Trà kho tiêu", "Quảng Ngãi", "Trung Bộ", "Trà Ô Long Kim Tuyên"],
-            ["Kẹo gương Quảng Ngãi", "Quảng Ngãi", "Trung Bộ", "Trà Lài Bảo Lộc"],
-            ["Phở khô Gia Lai", "Gia Lai", "Trung Bộ", "Trà Đen Tây Nguyên"],
-            ["Gà nướng cơm lam Pleiku", "Gia Lai", "Trung Bộ", "Trà Ô Long Kim Tuyên"],
-            ["Bún mắm cua Gia Lai", "Gia Lai", "Trung Bộ", "Trà Đen Tây Nguyên"],
-            ["Bún đỏ Buôn Ma Thuột", "Đắk Lắk", "Trung Bộ", "Trà Đen Tây Nguyên"],
-            ["Gà nướng Bản Đôn", "Đắk Lắk", "Trung Bộ", "Trà Ô Long Tứ Quý"],
-            ["Lẩu cá lăng Sêrêpôk", "Đắk Lắk", "Trung Bộ", "Trà Ô Long Kim Tuyên"],
-            ["Nem nướng Ninh Hòa", "Khánh Hòa", "Trung Bộ", "Trà Lài Bảo Lộc"],
-            ["Bún chả cá Nha Trang", "Khánh Hòa", "Trung Bộ", "Trà Ô Long Tứ Quý"],
-            ["Bánh căn mực Nha Trang", "Khánh Hòa", "Trung Bộ", "Trà Xanh Tân Cương"],
-            ["Bánh ướt lòng gà Đà Lạt", "Lâm Đồng", "Trung Bộ", "Trà Ô Long Kim Tuyên"],
-            ["Bánh căn Đà Lạt", "Lâm Đồng", "Trung Bộ", "Trà Lài Bảo Lộc"],
-            ["Lẩu gà lá é Đà Lạt", "Lâm Đồng", "Trung Bộ", "Trà Ô Long Tứ Quý"],
-            ["Bánh tráng nướng Đà Lạt", "Lâm Đồng", "Trung Bộ", "Trà Ô Long Kim Tuyên"],
-            ["Mứt dâu tằm & Hồng treo gió", "Lâm Đồng", "Trung Bộ", "Trà Ô Long Cao Nguyên"],
-            ["Gỏi bưởi Tân Triều", "Đồng Nai", "Nam Bộ", "Trà Lài Bảo Lộc"],
-            ["Gà hấp bưởi Biên Hòa", "Đồng Nai", "Nam Bộ", "Trà Ô Long Tứ Quý"],
-            ["Cơm gà cá mặn", "Đồng Nai", "Nam Bộ", "Trà Đen Tây Nguyên"],
-            ["Bánh tráng phơi sương Trảng Bàng", "Tây Ninh", "Nam Bộ", "Trà Lài Bảo Lộc"],
-            ["Bánh canh Trảng Bàng", "Tây Ninh", "Nam Bộ", "Trà Ô Long Kim Tuyên"],
-            ["Muối tôm Tây Ninh", "Tây Ninh", "Nam Bộ", "Trà Đen Tây Nguyên"],
-            ["Cơm tấm sườn bì chả Sài Gòn", "TP. Hồ Chí Minh", "Nam Bộ", "Trà Lài Bảo Lộc"],
-            ["Hủ tiếu Nam Vang", "TP. Hồ Chí Minh", "Nam Bộ", "Trà Ô Long Kim Tuyên"],
-            ["Bánh mì Sài Gòn", "TP. Hồ Chí Minh", "Nam Bộ", "Trà Đen Tây Nguyên"],
-            ["Hủ tiếu Sa Đéc", "Đồng Tháp", "Nam Bộ", "Trà Sen Đồng Tháp"],
-            ["Nem Lai Vung", "Đồng Tháp", "Nam Bộ", "Trà Sen Đồng Tháp"],
-            ["Cá lóc nướng trui lá sen non", "Đồng Tháp", "Nam Bộ", "Trà Sen Đồng Tháp"],
-            ["Bánh bò thốt nốt", "An Giang", "Nam Bộ", "Trà Sen Đồng Tháp"],
-            ["Cơm tấm Long Xuyên", "An Giang", "Nam Bộ", "Trà Lài Bảo Lộc"],
-            ["Gà đốt Ô Thum", "An Giang", "Nam Bộ", "Trà Ô Long Kim Tuyên"],
-            ["Bún cá Châu Đốc", "An Giang", "Nam Bộ", "Trà Lài Bảo Lộc"],
-            ["Bún kèn Phú Quốc", "An Giang", "Nam Bộ", "Trà Ô Long Tứ Quý"],
-            ["Cá tai tượng chiên xù", "Vĩnh Long", "Nam Bộ", "Trà Lài Bảo Lộc"],
-            ["Bánh xèo hến cù lao Minh", "Vĩnh Long", "Nam Bộ", "Trà Sen Đồng Tháp"],
-            ["Bánh tét trà cuôn", "Vĩnh Long", "Nam Bộ", "Trà Xanh Tân Cương"],
-            ["Lẩu mắm Cần Thơ", "TP. Cần Thơ", "Nam Bộ", "Trà Lài Bảo Lộc"],
-            ["Bánh cống Cần Thơ", "TP. Cần Thơ", "Nam Bộ", "Trà Ô Long Kim Tuyên"],
-            ["Vịt nấu chao Cần Thơ", "TP. Cần Thơ", "Nam Bộ", "Trà Ô Long Tứ Quý"],
-            ["Cua biển Năm Căn", "Cà Mau", "Nam Bộ", "Trà Ô Long Kim Tuyên"],
-            ["Lẩu mắm U Minh", "Cà Mau", "Nam Bộ", "Trà Sen Đồng Tháp"],
-            ["Bánh tầm cay Cà Mau", "Cà Mau", "Nam Bộ", "Trà Lài Bảo Lộc"]
-        ];
-        const FOODS_DB = RAW_FOODS.map((f, i) => ({ id: `f-${i}`, name: f[0], province: f[1], region: f[2], tea: f[3] }));
-
-        // 4. TỦ SÁCH 36 ĐẦU SÁCH PHÂN LOẠI ĐỘ TUỔI & TÂM TRẠNG
-        const RAW_BOOKS = [
-            ["Dế Mèn Phiêu Lưu Ký", "Tô Hoài", "Thiếu niên / Học sinh", "Giải nhiệt sáng tạo", "Trà Lài Bảo Lộc"],
-            ["Hoàng Tử Bé", "Antoine de Saint-Exupéry", "Thiếu niên / Học sinh", "Thư giãn cuối ngày", "Trà Sen Đồng Tháp"],
-            ["Kính Vạn Hoa", "Nguyễn Nhật Ánh", "Thiếu niên / Học sinh", "Tỉnh táo học bài", "Trà Lài Bảo Lộc"],
-            ["Cho Tôi Xin Một Vé Đi Tuổi Thơ", "Nguyễn Nhật Ánh", "Thiếu niên / Học sinh", "Hoài niệm sâu lắng", "Trà Sen Đồng Tháp"],
-            ["Matilda – Cô Bé Thiên Tài", "Roald Dahl", "Thiếu niên / Học sinh", "Tỉnh táo học bài", "Trà Ô Long Tứ Quý"],
-            ["Totto-chan Bên Cửa Sổ", "Tetsuko Kuroyanagi", "Thiếu niên / Học sinh", "Thư giãn cuối ngày", "Trà Lài Bảo Lộc"],
-            ["Chuyện Con Mèo Dạy Hải Âu Bay", "Luis Sepúlveda", "Thiếu niên / Học sinh", "Hoài niệm sâu lắng", "Bạch Trà Shan Tuyết"],
-            ["Đất Rừng Phương Nam", "Đoàn Giỏi", "Thiếu niên / Học sinh", "Giải nhiệt sáng tạo", "Trà Sen Đồng Tháp"],
-            ["Tôi Tài Giỏi, Bạn Cũng Thế", "Adam Khoo", "Thiếu niên / Học sinh", "Tỉnh táo học bài", "Trà Xanh Tân Cương"],
-            ["Bí Mật Của Naoko", "Higashino Keigo", "Thiếu niên / Học sinh", "Hoài niệm sâu lắng", "Trà Ô Long Kim Tuyên"],
-            ["Harry Potter Và Hòn Đá Phù Thủy", "J.K. Rowling", "Thiếu niên / Học sinh", "Giải nhiệt sáng tạo", "Trà Ô Long Mộc Châu"],
-            ["Không Gia Đình", "Hector Malot", "Thiếu niên / Học sinh", "Thư giãn cuối ngày", "Trà Xanh Búp Tím"],
-
-            ["Cây Cam Ngọt Của Tôi", "José Mauro de Vasconcelos", "Gen Z / Sinh viên", "Thư giãn cuối ngày", "Trà Ô Long Kim Tuyên"],
-            ["Nhà Giả Kim", "Paulo Coelho", "Gen Z / Sinh viên", "Giải nhiệt sáng tạo", "Trà Ô Long Mộc Châu"],
-            ["Tuổi Trẻ Đáng Giá Bao Nhiêu", "Rosie Nguyễn", "Gen Z / Sinh viên", "Tỉnh táo học bài", "Trà Xanh Tân Cương"],
-            ["Tôi Thấy Hoa Vàng Trên Cỏ Xanh", "Nguyễn Nhật Ánh", "Gen Z / Sinh viên", "Hoài niệm sâu lắng", "Trà Lài Bảo Lộc"],
-            ["Mắt Biếc", "Nguyễn Nhật Ánh", "Gen Z / Sinh viên", "Hoài niệm sâu lắng", "Trà Sen Tây Hồ"],
-            ["Thói Quen Nguyên Tử (Atomic Habits)", "James Clear", "Gen Z / Sinh viên", "Tỉnh táo học bài", "Trà Xanh La Bằng"],
-            ["Đừng Lựa Chọn An Nhàn Khi Còn Trẻ", "Cảnh Thiên", "Gen Z / Sinh viên", "Tỉnh táo học bài", "Trà Đen Tây Nguyên"],
-            ["Tiệm Tạp Hóa Giải Ưu", "Higashino Keigo", "Gen Z / Sinh viên", "Thư giãn cuối ngày", "Trà Ô Long Kim Tuyên"],
-            ["Rừng Na Uy", "Haruki Murakami", "Gen Z / Sinh viên", "Hoài niệm sâu lắng", "Trà Shan Tuyết Tà Xùa"],
-            ["Cà Phê Cùng Tony", "Tony Buổi Sáng", "Gen Z / Sinh viên", "Giải nhiệt sáng tạo", "Trà Ô Long Tứ Quý"],
-            ["Khởi Nghiệp Tinh Gọn", "Eric Ries", "Gen Z / Sinh viên", "Tỉnh táo học bài", "Trà Xanh Tân Cương"],
-            ["Chuyến Tàu Đêm Trên Dải Ngân Hà", "Miyazawa Kenji", "Gen Z / Sinh viên", "Thư giãn cuối ngày", "Bạch Trà Shan Tuyết"],
-
-            ["Đắc Nhân Tâm", "Dale Carnegie", "Người đi làm / Trung niên", "Tỉnh táo học bài", "Trà Xanh Tân Cương"],
-            ["Sapiens – Lược Sử Loài Người", "Yuval Noah Harari", "Người đi làm / Trung niên", "Giải nhiệt sáng tạo", "Trà Shan Tuyết Suối Giàng"],
-            ["Hiểu Về Trái Tim", "Thích Minh Niệm", "Người đi làm / Trung niên", "Thư giãn cuối ngày", "Bạch Trà Shan Tuyết"],
-            ["Muôn Kiếp Nhân Sinh", "Nguyên Phong", "Người đi làm / Trung niên", "Hoài niệm sâu lắng", "Trà Shan Tuyết Suối Giàng"],
-            ["Tư Duy Nhanh Và Chậm", "Daniel Kahneman", "Người đi làm / Trung niên", "Tỉnh táo học bài", "Trà Đen Tây Nguyên"],
-            ["Cánh Đồng Bất Tận", "Nguyễn Ngọc Tư", "Người đi làm / Trung niên", "Hoài niệm sâu lắng", "Trà Sen Đồng Tháp"],
-            ["Bước Chậm Lại Giữa Thế Gian Vội Vã", "Hae Min", "Người đi làm / Trung niên", "Thư giãn cuối ngày", "Trà Ô Long Kim Tuyên"],
-            ["Vang Bóng Một Thời", "Nguyễn Tuân", "Người đi làm / Trung niên", "Hoài niệm sâu lắng", "Trà Sen Tây Hồ"],
-            ["Trà Kinh & Nghệ Thuật Thưởng Trà Việt", "Vũ Thế Ngọc", "Người đi làm / Trung niên", "Hoài niệm sâu lắng", "Trà Sen Tây Hồ"],
-            ["Thương Nhớ Mười Hai", "Vũ Bằng", "Người đi làm / Trung niên", "Hoài niệm sâu lắng", "Trà Xanh Tân Cương"],
-            ["Đường Xưa Mây Trắng", "Thích Nhất Hạnh", "Người đi làm / Trung niên", "Thư giãn cuối ngày", "Bạch Trà Shan Tuyết"],
-            ["Quẳng Gánh Lo Đi Và Vui Sống", "Dale Carnegie", "Người đi làm / Trung niên", "Giải nhiệt sáng tạo", "Trà Ô Long Cao Nguyên"]
-        ];
-        const BOOKS_DB = RAW_BOOKS.map((b, i) => ({ id: `b-${i}`, title: b[0], author: b[1], age: b[2], mood: b[3], tea: b[4] }));
-
-        // 5. TRẠNG THÁI & LOCALSTORAGE
-        const STORAGE_KEY = 'vixanhviet_osm_2026_v3';
-        let state = { visitors: 1286, checkins: [] };
-
-        function createSeedData() {
-            const now = Date.now(), h = 3600000, d = 86400000;
-            return [
-                { name: 'Thầy Hòa', province: 'An Giang', spotId: 'cau-dat', tea: 'Trà Ô Long Kim Tuyên', food: 'Bánh bò thốt nốt', book: 'Đất Rừng Phương Nam', timestamp: now - 1 * h },
-                { name: 'Minh Thư', province: 'Lâm Đồng', spotId: 'cau-dat', tea: 'Trà Ô Long Kim Tuyên', food: 'Bánh ướt lòng gà Đà Lạt', book: 'Cây Cam Ngọt Của Tôi', timestamp: now - 2 * h },
-                { name: 'Gia Bảo', province: 'An Giang', spotId: 'bao-loc', tea: 'Trà Lài Bảo Lộc', food: 'Cơm tấm Long Xuyên', book: 'Nhà Giả Kim', timestamp: now - 3 * h },
-                { name: 'Khánh Linh', province: 'TP. Hà Nội', spotId: 'tan-cuong', tea: 'Trà Xanh Tân Cương', food: 'Cốm làng Vòng', book: 'Vang Bóng Một Thời', timestamp: now - 5 * h },
-                { name: 'Hoàng Nam', province: 'An Giang', spotId: 'me-linh', tea: 'Trà Ô Long Tứ Quý', food: 'Gà đốt Ô Thum', book: 'Tuổi Trẻ Đáng Giá Bao Nhiêu', timestamp: now - 6 * h },
-                { name: 'Ngọc Hân', province: 'TP. Cần Thơ', spotId: 'suoi-giang', tea: 'Trà Shan Tuyết Suối Giàng', food: 'Lẩu mắm Cần Thơ', book: 'Hiểu Về Trái Tim', timestamp: now - 2 * d },
-                { name: 'Quốc Huy', province: 'TP. Đà Nẵng', spotId: 'moc-chau', tea: 'Trà Ô Long Mộc Châu', food: 'Mì Quảng Đà Nẵng', book: 'Thói Quen Nguyên Tử (Atomic Habits)', timestamp: now - 3 * d },
-                { name: 'Thu Trang', province: 'Thái Nguyên', spotId: 'la-bang', tea: 'Trà Xanh La Bằng', food: 'Nem chua Đại Từ', book: 'Đắc Nhân Tâm', timestamp: now - 4 * d },
-                { name: 'Anh Tuấn', province: 'Gia Lai', spotId: 'bien-ho', tea: 'Trà Đen Tây Nguyên', food: 'Phở khô Gia Lai', book: 'Muôn Kiếp Nhân Sinh', timestamp: now - 10 * d },
-                { name: 'Phương Vy', province: 'TP. Huế', spotId: 'tay-con-linh', tea: 'Bạch Trà Shan Tuyết', food: 'Mè xửng Huế', book: 'Đường Xưa Mây Trắng', timestamp: now - 15 * d },
-                { name: 'Đức Mạnh', province: 'Phú Thọ', spotId: 'long-coc', tea: 'Trà Xanh Búp Tím', food: 'Thịt chua Thanh Sơn', book: 'Sapiens – Lược Sử Loài Người', timestamp: now - 20 * d },
-                { name: 'Thảo Nguyên', province: 'Đồng Tháp', spotId: 'ta-xua', tea: 'Trà Shan Tuyết Tà Xùa', food: 'Hủ tiếu Sa Đéc', book: 'Cánh Đồng Bất Tận', timestamp: now - 45 * d }
-            ];
+        // =========================================================================
+        // 2. HỆ QUY CHIẾU TỌA ĐỘ ĐỊA LÝ THỰC (102.0°E–117.8°E, 8.0°N–23.8°N)
+        // =========================================================================
+        const GEO_BOUNDS = { minLon: 102.0, maxLon: 117.8, minLat: 8.0, maxLat: 23.8 };
+        function project(lat, lon) {
+            const x = 18 + ((lon - GEO_BOUNDS.minLon) / (GEO_BOUNDS.maxLon - GEO_BOUNDS.minLon)) * 564;
+            const y = 18 + ((GEO_BOUNDS.maxLat - lat) / (GEO_BOUNDS.maxLat - GEO_BOUNDS.minLat)) * 624;
+            return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
         }
 
-        function loadState() {
+        const VN_MAINLAND_COORDS = [
+            [23.39, 105.32], [23.15, 105.90], [22.95, 106.45], [22.65, 106.75], [21.95, 106.95],
+            [21.52, 107.97], [21.05, 107.40], [20.75, 106.78], [20.25, 106.56], [19.80, 105.95],
+            [19.20, 105.75], [18.65, 105.75], [18.08, 106.42], [17.48, 106.62], [16.88, 107.18],
+            [16.45, 107.72], [16.08, 108.25], [15.55, 108.58], [15.12, 108.92], [14.40, 109.08],
+            [13.78, 109.25], [12.90, 109.46], [12.25, 109.22], [11.58, 109.18], [10.95, 108.35],
+            [10.55, 107.60], [10.35, 107.08], [10.02, 106.78], [9.55, 106.25], [9.05, 105.45],
+            [8.58, 104.72], [8.85, 104.80], [9.35, 104.82], [9.95, 105.08], [10.38, 104.48],
+            [10.65, 105.12], [10.95, 105.85], [11.55, 105.88], [11.95, 106.55], [12.35, 107.52],
+            [13.45, 107.55], [14.55, 107.56], [15.40, 107.35], [16.08, 107.05], [16.65, 106.55],
+            [17.40, 105.78], [18.35, 105.12], [19.35, 103.88], [19.95, 104.55], [20.45, 104.75],
+            [20.85, 103.45], [21.35, 102.92], [22.40, 102.15], [22.78, 102.75], [22.65, 103.85],
+            [22.95, 104.65], [23.39, 105.32]
+        ];
+
+        const COASTAL_ISLANDS = [
+            { name: "Phú Quốc", lat: 10.22, lon: 103.96, r: 3.4 },
+            { name: "Thổ Chu", lat: 9.31, lon: 103.47, r: 2.0 },
+            { name: "Côn Đảo", lat: 8.68, lon: 106.60, r: 2.4 },
+            { name: "Lý Sơn", lat: 15.38, lon: 109.12, r: 2.2 },
+            { name: "Cát Bà", lat: 20.73, lon: 107.05, r: 2.5 },
+            { name: "Bạch Long Vĩ", lat: 20.13, lon: 107.73, r: 2.0 }
+        ];
+        const HOANG_SA_ISLANDS = [[16.83,112.33],[16.53,111.61],[16.66,112.73],[16.45,111.71],[16.95,112.25],[16.05,112.50]];
+        const TRUONG_SA_ISLANDS = [[8.64,111.92],[11.43,114.33],[10.37,114.36],[10.18,114.22],[9.88,114.33],[8.86,112.25],[9.55,112.89],[10.72,115.82]];
+
+        // =========================================================================
+        // 3. 12 VÙNG TRÀ TRỨ DANH VIỆT NAM (ĐÚNG DANH SÁCH YÊU CẦU + BASE CM)
+        // =========================================================================
+        const TEA_REGIONS = [
+            { id: 'cau-dat', name: 'Cầu Đất Đà Lạt', group: 'lam-dong', lat: 11.88, lon: 108.56, alt: '1.650m', variety: 'Trà Ô Long Kim Tuyên', baseCm: 5.2, driveUrl: 'https://drive.google.com/' },
+            { id: 'bao-loc', name: "Bảo Lộc B'Lao", group: 'lam-dong', lat: 11.55, lon: 107.80, alt: '800m', variety: 'Trà Lài & Ô Long Thúy Ngọc', baseCm: 4.8, driveUrl: 'https://drive.google.com/' },
+            { id: 'me-linh', name: 'Mê Linh Lâm Hà', group: 'lam-dong', lat: 11.89, lon: 108.35, alt: '1.100m', variety: 'Trà Ô Long Tứ Quý', baseCm: 3.4, driveUrl: 'https://drive.google.com/' },
+            { id: 'gia-nghia', name: 'Gia Nghĩa', group: 'lam-dong', lat: 12.00, lon: 107.69, alt: '700m', variety: 'Trà Ô Long Cao Nguyên', baseCm: 3.2, driveUrl: 'https://drive.google.com/' },
+            { id: 'bien-ho', name: 'Biển Hồ Gia Lai', group: 'tay-nguyen', lat: 14.05, lon: 108.00, alt: '800m', variety: 'Trà Đen Tây Nguyên', baseCm: 3.8, driveUrl: 'https://drive.google.com/' },
+            { id: 'tan-cuong', name: 'Tân Cương Thái Nguyên', group: 'mien-bac', lat: 21.56, lon: 105.75, alt: '150m', variety: 'Trà Xanh Trung Du', baseCm: 5.5, driveUrl: 'https://drive.google.com/' },
+            { id: 'long-coc', name: 'Long Cốc Phú Thọ', group: 'mien-bac', lat: 21.15, lon: 105.05, alt: '250m', variety: 'Trà Xanh Búp Tím', baseCm: 3.6, driveUrl: 'https://drive.google.com/' },
+            { id: 'moc-chau', name: 'Mộc Châu Sơn La', group: 'mien-bac', lat: 20.84, lon: 104.64, alt: '1.050m', variety: 'Trà Ô Long Mộc Châu', baseCm: 4.5, driveUrl: 'https://drive.google.com/' },
+            { id: 'ta-xua', name: 'Tà Xùa Sơn La', group: 'mien-bac', lat: 21.29, lon: 104.46, alt: '1.800m', variety: 'Trà Shan Tuyết Cổ Thụ', baseCm: 4.1, driveUrl: 'https://drive.google.com/' },
+            { id: 'suoi-giang', name: 'Suối Giàng Lào Cai', group: 'mien-bac', lat: 21.62, lon: 104.58, alt: '1.400m', variety: 'Shan Tuyết Cây Tổ', baseCm: 4.3, driveUrl: 'https://drive.google.com/' },
+            { id: 'tay-con-linh', name: 'Tây Côn Lĩnh Hà Giang', group: 'mien-bac', lat: 22.78, lon: 104.82, alt: '2.000m', variety: 'Bạch Trà Shan Tuyết', baseCm: 3.5, driveUrl: 'https://drive.google.com/' },
+            { id: 'duong-hoa', name: 'Đường Hoa Quảng Ninh', group: 'mien-bac', lat: 21.46, lon: 107.76, alt: '200m', variety: 'Trà Hoa Vàng & Trà Xanh Hải Hà', baseCm: 3.3, driveUrl: 'https://drive.google.com/' }
+        ];
+
+        // =========================================================================
+        // 4. 34 TỈNH/THÀNH SAU SÁP NHẬP + GỢI Ý XÃ/PHƯỜNG
+        // =========================================================================
+        const PROVINCES_34 = [
+            { name: "An Giang", lat: 10.38, lon: 105.42, wards: ["Xã Bình Mỹ", "Phường Long Xuyên", "Phường Châu Đốc", "Đặc khu Phú Quốc"] },
+            { name: "Hà Nội", lat: 21.03, lon: 105.85, wards: ["Phường Hoàn Kiếm", "Phường Ba Đình", "Phường Cầu Giấy"] },
+            { name: "TP. Hồ Chí Minh", lat: 10.78, lon: 106.70, wards: ["Phường Bến Nghé", "Phường Thủ Đức", "Phường Bình Thạnh"] },
+            { name: "Lâm Đồng", lat: 11.94, lon: 108.45, wards: ["Phường Xuân Trường - Đà Lạt", "Phường Bảo Lộc", "Xã Mê Linh"] },
+            { name: "Cần Thơ", lat: 10.04, lon: 105.78, wards: ["Phường Ninh Kiều", "Phường Cái Răng", "Phường Bình Thủy"] },
+            { name: "Đà Nẵng", lat: 16.05, lon: 108.20, wards: ["Phường Hải Châu", "Phường Sơn Trà", "Phường Hội An"] },
+            { name: "Hải Phòng", lat: 20.84, lon: 106.68, wards: ["Phường Hồng Bàng", "Đặc khu Cát Hải"] },
+            { name: "Huế", lat: 16.46, lon: 107.59, wards: ["Phường Phú Xuân", "Phường Thuận Hóa"] },
+            { name: "Thái Nguyên", lat: 21.59, lon: 105.84, wards: ["Xã Tân Cương", "Phường Phan Đình Phùng"] },
+            { name: "Bắc Ninh", lat: 21.18, lon: 106.07, wards: ["Phường Kinh Bắc", "Phường Từ Sơn"] },
+            { name: "Cà Mau", lat: 9.18, lon: 105.15, wards: ["Phường Tân Thành", "Xã Đất Mũi"] },
+            { name: "Cao Bằng", lat: 22.66, lon: 106.26, wards: ["Phường Thục Phán", "Xã Trùng Khánh"] },
+            { name: "Đắk Lắk", lat: 12.67, lon: 108.04, wards: ["Phường Buôn Ma Thuột", "Xã Buôn Đôn"] },
+            { name: "Điện Biên", lat: 21.39, lon: 103.02, wards: ["Phường Điện Biên Phủ", "Xã Mường Phăng"] },
+            { name: "Đồng Nai", lat: 10.95, lon: 106.82, wards: ["Phường Biên Hòa", "Phường Long Khánh"] },
+            { name: "Đồng Tháp", lat: 10.46, lon: 105.63, wards: ["Phường Cao Lãnh", "Phường Sa Đéc", "Xã Lai Vung"] },
+            { name: "Gia Lai", lat: 13.98, lon: 108.00, wards: ["Phường Pleiku", "Xã Biển Hồ"] },
+            { name: "Hà Tĩnh", lat: 18.34, lon: 105.90, wards: ["Phường Thành Sen", "Xã Hương Sơn"] },
+            { name: "Hưng Yên", lat: 20.65, lon: 106.05, wards: ["Phường Phố Hiến", "Xã Khoái Châu"] },
+            { name: "Khánh Hòa", lat: 12.24, lon: 109.19, wards: ["Phường Nha Trang", "Đặc khu Trường Sa"] },
+            { name: "Lai Châu", lat: 22.39, lon: 103.47, wards: ["Phường Tân Phong", "Xã Sìn Hồ"] },
+            { name: "Lạng Sơn", lat: 21.85, lon: 106.76, wards: ["Phường Đông Kinh", "Xã Mẫu Sơn"] },
+            { name: "Lào Cai", lat: 22.48, lon: 103.97, wards: ["Phường Sa Pa", "Xã Suối Giàng"] },
+            { name: "Nghệ An", lat: 18.67, lon: 105.68, wards: ["Phường Trường Vinh", "Xã Kim Liên"] },
+            { name: "Ninh Bình", lat: 20.25, lon: 105.97, wards: ["Phường Hoa Lư", "Xã Gia Viễn"] },
+            { name: "Phú Thọ", lat: 21.32, lon: 105.40, wards: ["Phường Việt Trì", "Xã Long Cốc"] },
+            { name: "Quảng Ngãi", lat: 15.12, lon: 108.80, wards: ["Phường Cẩm Thành", "Đặc khu Lý Sơn"] },
+            { name: "Quảng Ninh", lat: 20.95, lon: 107.07, wards: ["Phường Hạ Long", "Xã Đường Hoa"] },
+            { name: "Quảng Trị", lat: 16.81, lon: 107.10, wards: ["Phường Đông Hà", "Phường Đồng Hới"] },
+            { name: "Sơn La", lat: 21.32, lon: 103.91, wards: ["Phường Mộc Châu", "Xã Tà Xùa"] },
+            { name: "Tây Ninh", lat: 11.31, lon: 106.10, wards: ["Phường Tân Ninh", "Phường Trảng Bàng"] },
+            { name: "Thanh Hóa", lat: 19.80, lon: 105.78, wards: ["Phường Hạc Thành", "Phường Sầm Sơn"] },
+            { name: "Tuyên Quang", lat: 21.82, lon: 105.21, wards: ["Phường Minh Xuân", "Xã Tây Côn Lĩnh"] },
+            { name: "Vĩnh Long", lat: 10.25, lon: 105.97, wards: ["Phường Long Châu", "Phường Bến Tre"] }
+        ];
+
+        const MOODS = ['Tỉnh táo học tập/khởi nghiệp', 'Thư giãn bình yên', 'Giải nhiệt sáng tạo', 'Hoài niệm sâu lắng'];
+        const AGE_GROUPS = ['Thiếu nhi & THCS', 'Gen Z & THPT/Sinh viên', 'Khởi nghiệp & Doanh nhân', 'Gia đình & Văn hóa cổ truyền'];
+
+        // =========================================================================
+        // 5. TỦ SÁCH LẬT 3D (8 PUBLIC DOMAIN/MỞ + 20 SÁCH HIỆN ĐẠI)
+        // =========================================================================
+        const EBOOKS_PUBLIC = [
+            { id:'pub-1', title:'Vũ Trung Tùy Bút (Thú uống trà)', author:'Phạm Đình Hổ (1768–1839)', age:'Gia đình & Văn hóa cổ truyền', mood:'Hoài niệm sâu lắng', tea:'Trà Xanh Trung Du', license:'Public Domain',
+              pages:[
+                'CHƯƠNG I: NƯỚC VÀ ẤM PHA TRÀ\n\nCách uống trà của người xưa rất cầu kỳ và thanh nhã. Ấm pha trà phải là ấm đất nung nhỏ, chén mỏng như vỏ trứng.\n\nNước pha trà quý nhất là nước sương đọng trên lá sen vào sáng sớm, nhì là nước suối nguồn trong vắt, ba là nước mưa sạch hứng giữa trời.',
+                'CHƯƠNG II: ĐUN NƯỚC TÙNG PHONG\n\nKhi đun nước, phải nghe tiếng sôi như gió thổi qua rừng thông (tùng phong) mới là vừa độ.\n\nRót nước sôi tráng ấm chén cho nóng đều, cho trà vào rồi châm nước thứ nhất đánh thức hương trà, châm nước thứ hai mới mời khách.',
+                'CHƯƠNG III: DƯỠNG TÂM BÊN CHÉN TRÀ\n\nNgười uống trà phải giữ lòng tĩnh tại, thưởng thức từng ngụm nhỏ để cảm nhận vị chát dịu nơi đầu lưỡi và hậu ngọt thanh tao lan tỏa xuống cổ họng.',
+                'KẾT LUẬN\n\nThú uống trà không chỉ để giải khát, mà là để dưỡng tâm, kết giao tri kỷ và chiêm nghiệm lẽ đời thanh bạch của người Việt.'
+              ]},
+            { id:'pub-2', title:'Lục Vân Tiên (Nghĩa khí Nam Bộ)', author:'Nguyễn Đình Chiểu (1822–1888)', age:'Gen Z & THPT/Sinh viên', mood:'Tỉnh táo học tập/khởi nghiệp', tea:'Trà Lài & Ô Long Thúy Ngọc', license:'Public Domain',
+              pages:[
+                'LỤC VÂN TIÊN CỨU KIỀU NGUYỆT NGA\n\nVân Tiên ghé lại bên đàng,\nBẻ cây làm gậy nhằm làng xông vô.\nKêu rằng: Bớ đảng hung đồ,\nChớ quen làm thói hồ đồ hại dân!',
+                'KHÍ PHÁCH TRỌNG NGHĨA KHINH TÀI\n\nVân Tiên nghe nói liền cười:\nLàm ơn há dễ trông người trả ơn.\nNay đà rõ đặng nguồn cơn,\nNào ai tính thiệt so hơn làm gì?',
+                'LỜI NHẮN NHỦ THẾ HỆ TRẺ\n\nNhớ câu kiến nghĩa bất vi,\nLàm người thế ấy cũng phi anh hùng.\n\nTinh thần hào sảng Nam Bộ nhắc nhở thế hệ trẻ khởi nghiệp phụng sự cộng đồng bằng tấm lòng chân thành.',
+                'THƯỞNG TRÀ & NGẪM THƠ\n\nMột chén trà Lài Bảo Lộc thơm ngát cùng những vần thơ Lục Vân Tiên giúp tâm trí sáng suốt và tràn đầy nhiệt huyết.'
+              ]},
+            { id:'pub-3', title:'Truyện Kiều (Cảnh ngày xuân)', author:'Nguyễn Du (1765–1820)', age:'Gia đình & Văn hóa cổ truyền', mood:'Thư giãn bình yên', tea:'Trà Ô Long Kim Tuyên', license:'Public Domain',
+              pages:[
+                'CẢNH NGÀY XUÂN\n\nNgày xuân con én đưa thoi,\nThiều quang chín chục đã ngoài sáu mươi.\nCỏ non xanh tận chân trời,\nCành lê trắng điểm một vài bông hoa.',
+                'TIẾT THANH MINH\n\nThanh minh trong tiết tháng ba,\nLễ là tảo mộ, hội là đạp thanh.\nGần xa nô nức yến anh,\nChị em sắm sửa bộ hành chơi xuân.',
+                'ĐÊM THU LẦU NGƯNG BÍCH\n\nTrước lầu Ngưng Bích khóa xuân,\nVẻ non xa tấm trăng gần ở chung.\nBốn bề bát ngát xa trông,\nCát vàng cồn nọ bụi hồng dặm kia.',
+                'DƯ VỊ TRÀ Ô LONG\n\nNgôn ngữ Việt trong Truyện Kiều ngân vang như tiếng đàn, rất hợp để đọc chậm bên chén trà Ô Long Kim Tuyên ấm áp.'
+              ]},
+            { id:'pub-4', title:'Lão Hạc (Trích đoạn nhân văn)', author:'Nam Cao (1915–1951)', age:'Gen Z & THPT/Sinh viên', mood:'Hoài niệm sâu lắng', tea:'Trà Xanh Búp Tím', license:'Public Domain',
+              pages:[
+                'SUY NGẪM CỦA ÔNG GIÁO\n\nChao ôi! Đối với những người ở quanh ta, nếu ta không cố tìm mà hiểu họ, thì ta chỉ thấy họ gàn dở, ngu ngốc, bần tiện, xấu xa, bỉ ổi...',
+                'LÒNG THƯƠNG NGƯỜI\n\n...toàn những cớ để cho ta tàn nhẫn; không bao giờ ta thấy họ là những người đáng thương; không bao giờ ta thương...',
+                'LỜI HỨA GIỮ MẢNH VƯỜN\n\nLão Hạc ơi! Lão hãy yên lòng mà nhắm mắt! Tôi sẽ cố giữ gìn cho lão. Đến khi con trai lão về, tôi sẽ trao lại cho hắn trọn vẹn.',
+                'GIÁ TRỊ NHÂN BẢN\n\nTác phẩm nhắc nhở ta luôn nhìn đời bằng đôi mắt thấu cảm và trân trọng phẩm giá con người.'
+              ]},
+            { id:'pub-5', title:'Thơ Nôm Đường Luật Cổ Điển', author:'Bà Huyện Thanh Quan & Hồ Xuân Hương', age:'Gia đình & Văn hóa cổ truyền', mood:'Hoài niệm sâu lắng', tea:'Bạch Trà Shan Tuyết', license:'Public Domain',
+              pages:[
+                'QUA ĐÈO NGANG (Bà Huyện Thanh Quan)\n\nBước tới Đèo Ngang, bóng xế tà,\nCỏ cây chen đá, lá chen hoa.\nLom khom dưới núi, tiều vài chú,\nLác đác bên sông, chợ mấy nhà.',
+                'QUA ĐÈO NGANG (Tiếp)\n\nNhớ nước đau lòng con quốc quốc,\nThương nhà mỏi miệng cái gia gia.\nDừng chân đứng lại trời, non, nước,\nMột mảnh tình riêng ta với ta.',
+                'BÁNH TRÔI NƯỚC (Hồ Xuân Hương)\n\nThân em vừa trắng lại vừa tròn,\nBảy nổi ba chìm với nước non.\nRắn nát mặc dầu tay kẻ nặn,\nMà em vẫn giữ tấm lòng son.',
+                'HƯƠNG BẠCH TRÀ\n\nThưởng thức Bạch Trà Shan Tuyết tinh khiết giữa đêm tĩnh lặng làm nổi bật nét tài hoa của thơ ca cổ điển Việt Nam.'
+              ]},
+            { id:'pub-6', title:'Sự Tích Cây Chè & Ca Dao Việt', author:'Văn học dân gian Việt Nam', age:'Thiếu nhi & THCS', mood:'Giải nhiệt sáng tạo', tea:'Trà Shan Tuyết Cổ Thụ', license:'Public Domain',
+              pages:[
+                'SỰ TÍCH CÂY CHÈ XANH\n\nNgày xưa có cô gái miền sơn cước hiếu thảo tên Nàng Chè. Khi mẹ ốm nặng, nàng lặn lội lên đỉnh núi cao tìm lá thuốc quý.',
+                'BÚP TRÀ PHỦ TUYẾT\n\nTrên đỉnh núi mây phủ, nàng tìm thấy loài cây có búp phủ lông trắng như tuyết, tỏa hương thơm dịu. Sắc nước cho mẹ uống, mẹ nàng khỏe lại ngay.',
+                'CA DAO MIỀN TÂY NAM BỘ\n\nCần Thơ gạo trắng nước trong,\nAi đi đến đó lòng không muốn về.\n\nTháp Mười đẹp nhất bông sen,\nViệt Nam đẹp nhất có tên Bác Hồ.',
+                'HẠT MẦM HIẾU THẢO\n\nTừ đó cây chè được nhân giống khắp Việt Nam, trở thành biểu tượng của lòng hiếu thảo và tình người ấm áp.'
+              ]},
+            { id:'pub-7', title:'Nhật Ký Trong Tù (Ngắm Trăng)', author:'Hồ Chí Minh (1890–1969)', age:'Gen Z & THPT/Sinh viên', mood:'Thư giãn bình yên', tea:'Shan Tuyết Cây Tổ', license:'Public Domain',
+              pages:[
+                'VỌNG NGUYỆT (Ngắm trăng)\n\nTrong tù không rượu cũng không hoa,\nCảnh đẹp đêm nay, khó hững hờ;\nNgười ngắm trăng soi ngoài cửa sổ,\nTrăng nhòm khe cửa ngắm nhà thơ.',
+                'TẨU LỘ (Đi đường)\n\nĐi đường mới biết gian lao,\nNúi cao rồi lại núi cao trập trùng;\nNúi cao lên đến tận cùng,\nThu vào tầm mắt muôn trùng nước non.',
+                'TINH THẦN LẠC QUAN\n\nPhong thái ung dung tự tại vượt lên mọi gian khổ là bài học quý giá cho người trẻ hôm nay.',
+                'CHÉN TRÀ SHAN TUYẾT\n\nNhấp ngụm trà Shan Tuyết Suối Giàng ấm nóng, ta càng thêm trân quý vẻ đẹp thiên nhiên đất nước.'
+              ]},
+            { id:'pub-8', title:'Cẩm Nang Khởi Nghiệp Xanh GenTea 2026', author:'Nhóm Dự Án THPT Bình Mỹ – An Giang', age:'Khởi nghiệp & Doanh nhân', mood:'Tỉnh táo học tập/khởi nghiệp', tea:'Trà Đen Tây Nguyên', license:'Tài liệu Mở CC BY-SA 4.0',
+              pages:[
+                'CHƯƠNG 1: BÀI TOÁN NGÀNH TRÀ\n\nVị Xanh Việt kết hợp văn hóa thưởng trà, đọc sách và du lịch số để kéo Gen Z đến gần hơn với trà nguyên bản Việt Nam.',
+                'CHƯƠNG 2: KINH TẾ TUẦN HOÀN\n\nTái chế bã trà thành chậu trồng cây tự hủy mini (50% bã trà + 30% xơ dừa + 20% tinh bột), thay thế chậu nhựa dùng một lần.',
+                'CHƯƠNG 3: ĐỒNG BỘ GOOGLE SHEETS\n\nỨng dụng hạ tầng 0 đồng: GitHub Pages + Google Apps Script + 5TB Google Drive giúp đồng bộ bản đồ thắp đèn toàn quốc.',
+                'CHƯƠNG 4: GIÁ TRỊ CHO 3 NHÀ\n\nDữ liệu kích thước lá trà (cm) giúp Nhà nước quy hoạch du lịch, Doanh nghiệp tối ưu sản xuất và Người tiêu dùng sống xanh.'
+              ]}
+        ];
+
+        const EBOOKS_COPYRIGHT = [
+            ["Cho Tôi Xin Một Vé Đi Tuổi Thơ", "Nguyễn Nhật Ánh", "Thiếu nhi & THCS", "Hoài niệm sâu lắng"],
+            ["Đất Rừng Phương Nam", "Đoàn Giỏi", "Thiếu nhi & THCS", "Giải nhiệt sáng tạo"],
+            ["Dế Mèn Phiêu Lưu Ký", "Tô Hoài", "Thiếu nhi & THCS", "Giải nhiệt sáng tạo"],
+            ["Kính Vạn Hoa", "Nguyễn Nhật Ánh", "Thiếu nhi & THCS", "Giải nhiệt sáng tạo"],
+            ["Totto-chan Bên Cửa Sổ", "Tetsuko Kuroyanagi", "Thiếu nhi & THCS", "Thư giãn bình yên"],
+            ["Tuổi Trẻ Đáng Giá Bao Nhiêu", "Rosie Nguyễn", "Gen Z & THPT/Sinh viên", "Tỉnh táo học tập/khởi nghiệp"],
+            ["Nhà Giả Kim", "Paulo Coelho", "Gen Z & THPT/Sinh viên", "Giải nhiệt sáng tạo"],
+            ["Cây Cam Ngọt Của Tôi", "José Mauro de Vasconcelos", "Gen Z & THPT/Sinh viên", "Thư giãn bình yên"],
+            ["Thói Quen Nguyên Tử", "James Clear", "Gen Z & THPT/Sinh viên", "Tỉnh táo học tập/khởi nghiệp"],
+            ["Tiệm Tạp Hóa Giải Ưu", "Higashino Keigo", "Gen Z & THPT/Sinh viên", "Thư giãn bình yên"],
+            ["Cà Phê Cùng Tony", "Tony Buổi Sáng", "Khởi nghiệp & Doanh nhân", "Tỉnh táo học tập/khởi nghiệp"],
+            ["Khởi Nghiệp Tinh Gọn", "Eric Ries", "Khởi nghiệp & Doanh nhân", "Tỉnh táo học tập/khởi nghiệp"],
+            ["Từ Không Đến Một", "Peter Thiel", "Khởi nghiệp & Doanh nhân", "Giải nhiệt sáng tạo"],
+            ["Đắc Nhân Tâm", "Dale Carnegie", "Khởi nghiệp & Doanh nhân", "Tỉnh táo học tập/khởi nghiệp"],
+            ["Tư Duy Nhanh Và Chậm", "Daniel Kahneman", "Khởi nghiệp & Doanh nhân", "Tỉnh táo học tập/khởi nghiệp"],
+            ["Sapiens – Lược Sử Loài Người", "Yuval Noah Harari", "Khởi nghiệp & Doanh nhân", "Giải nhiệt sáng tạo"],
+            ["Muôn Kiếp Nhân Sinh", "Nguyên Phong", "Gia đình & Văn hóa cổ truyền", "Thư giãn bình yên"],
+            ["Hiểu Về Trái Tim", "Thích Minh Niệm", "Gia đình & Văn hóa cổ truyền", "Thư giãn bình yên"],
+            ["Thương Nhớ Mười Hai", "Vũ Bằng", "Gia đình & Văn hóa cổ truyền", "Hoài niệm sâu lắng"],
+            ["Cánh Đồng Bất Tận", "Nguyễn Ngọc Tư", "Gia đình & Văn hóa cổ truyền", "Hoài niệm sâu lắng"]
+        ].map((b, i) => ({ id:`cr-${i}`, title:b[0], author:b[1], age:b[2], mood:b[3] }));
+
+        // =========================================================================
+        // 6. KHO 108 ĐẶC SẢN GẮN LIỀN 34 TỈNH THÀNH
+        // =========================================================================
+        const RAW_FOODS = [
+            ["Cơm tấm Long Xuyên","An Giang"],["Bún cá Châu Đốc","An Giang"],["Bánh bò thốt nốt","An Giang"],["Gà đốt Ô Thum","An Giang"],["Bún kèn Phú Quốc","An Giang"],
+            ["Lẩu mắm Cần Thơ","Cần Thơ"],["Bánh xèo miền Tây","Cần Thơ"],["Bánh cống Cần Thơ","Cần Thơ"],["Vịt nấu chao Cần Thơ","Cần Thơ"],
+            ["Nem Lai Vung","Đồng Tháp"],["Hủ tiếu Sa Đéc","Đồng Tháp"],["Cá lóc nướng trui lá sen","Đồng Tháp"],
+            ["Kẹo dừa Bến Tre","Vĩnh Long"],["Cá tai tượng chiên xù","Vĩnh Long"],["Bánh tét trà cuôn","Vĩnh Long"],
+            ["Cua biển Năm Căn","Cà Mau"],["Lẩu mắm U Minh","Cà Mau"],["Bánh tầm cay Cà Mau","Cà Mau"],
+            ["Cơm tấm Sài Gòn","TP. Hồ Chí Minh"],["Hủ tiếu Nam Vang","TP. Hồ Chí Minh"],["Bánh mì Sài Gòn","TP. Hồ Chí Minh"],
+            ["Gỏi bưởi Tân Triều","Đồng Nai"],["Gà hấp bưởi Biên Hòa","Đồng Nai"],["Cơm gà cá mặn","Đồng Nai"],
+            ["Bánh tráng phơi sương Trảng Bàng","Tây Ninh"],["Bánh canh Trảng Bàng","Tây Ninh"],["Muối tôm Tây Ninh","Tây Ninh"],
+            ["Bánh mì xíu mại Đà Lạt","Lâm Đồng"],["Bánh ướt lòng gà Đà Lạt","Lâm Đồng"],["Bánh căn Đà Lạt","Lâm Đồng"],["Lẩu gà lá é Đà Lạt","Lâm Đồng"],["Bánh tráng nướng Đà Lạt","Lâm Đồng"],["Hồng treo gió Đà Lạt","Lâm Đồng"],
+            ["Phở khô Gia Lai","Gia Lai"],["Gà nướng cơm lam Pleiku","Gia Lai"],["Bún mắm cua Gia Lai","Gia Lai"],
+            ["Bún đỏ Buôn Ma Thuột","Đắk Lắk"],["Gà nướng Bản Đôn","Đắk Lắk"],["Lẩu cá lăng Sêrêpôk","Đắk Lắk"],
+            ["Nem nướng Ninh Hòa","Khánh Hòa"],["Bún chả cá Nha Trang","Khánh Hòa"],["Bánh căn mực Nha Trang","Khánh Hòa"],
+            ["Mì Quảng Đà Nẵng","Đà Nẵng"],["Bánh tráng cuốn thịt heo","Đà Nẵng"],["Cao lầu Hội An","Đà Nẵng"],
+            ["Bún bò Huế","Huế"],["Cơm hến Huế","Huế"],["Mè xửng Huế","Huế"],
+            ["Don Quảng Ngãi","Quảng Ngãi"],["Cá bống sông Trà","Quảng Ngãi"],["Kẹo gương Quảng Ngãi","Quảng Ngãi"],
+            ["Cháo bột cá lóc","Quảng Trị"],["Bánh khoái Quảng Trị","Quảng Trị"],["Bánh ướt Phương Lang","Quảng Trị"],
+            ["Kẹo cu đơ Hà Tĩnh","Hà Tĩnh"],["Bánh bèo Hà Tĩnh","Hà Tĩnh"],["Gỏi cá đục Xuân Nghi","Hà Tĩnh"],
+            ["Cháo lươn xứ Nghệ","Nghệ An"],["Bánh mướt Diễn Châu","Nghệ An"],["Nhút Thanh Chương","Nghệ An"],
+            ["Nem chua Thanh Hóa","Thanh Hóa"],["Bánh cuốn Thanh Hóa","Thanh Hóa"],["Chả tôm Thanh Hóa","Thanh Hóa"],
+            ["Phở bò Hà Nội","Hà Nội"],["Bún chả Hà Nội","Hà Nội"],["Cốm làng Vòng","Hà Nội"],["Chả cá Lã Vọng","Hà Nội"],
+            ["Bánh đa cua Hải Phòng","Hải Phòng"],["Bánh mì cay Hải Phòng","Hải Phòng"],["Nem cua bể Hải Phòng","Hải Phòng"],
+            ["Bánh phu thê Đình Bảng","Bắc Ninh"],["Nem Bùi Xá","Bắc Ninh"],["Bánh tẻ làng Chờ","Bắc Ninh"],
+            ["Chả mực Hạ Long","Quảng Ninh"],["Bánh gật gù Tiên Yên","Quảng Ninh"],["Sá sùng Quan Lạn","Quảng Ninh"],
+            ["Bún thang lươn Phố Hiến","Hưng Yên"],["Nhãn lồng Hưng Yên","Hưng Yên"],["Gà Đông Tảo","Hưng Yên"],
+            ["Cơm cháy dê núi","Ninh Bình"],["Gỏi cá nhệch Kim Sơn","Ninh Bình"],["Miến lươn Ninh Bình","Ninh Bình"],
+            ["Bánh chưng Bờ Đậu","Thái Nguyên"],["Cơm lam Định Hóa","Thái Nguyên"],["Nem chua Đại Từ","Thái Nguyên"],
+            ["Thịt chua Thanh Sơn","Phú Thọ"],["Bánh tai Phú Thọ","Phú Thọ"],["Cá lăng Việt Trì","Phú Thọ"],
+            ["Bê chao Mộc Châu","Sơn La"],["Thịt trâu gác bếp","Sơn La"],["Cơm lam Tây Bắc","Sơn La"],
+            ["Thắng cố Sa Pa","Lào Cai"],["Cá hồi vân Sa Pa","Lào Cai"],["Xôi ngũ sắc Tây Bắc","Lào Cai"],
+            ["Bánh tam giác mạch","Tuyên Quang"],["Thắng cố Hà Giang","Tuyên Quang"],["Bánh gai Chiêm Hóa","Tuyên Quang"],
+            ["Vịt quay 7 vị Cao Bằng","Cao Bằng"],["Bánh cuốn canh Cao Bằng","Cao Bằng"],["Hạt dẻ Trùng Khánh","Cao Bằng"],
+            ["Vịt quay lá mắc mật","Lạng Sơn"],["Phở chua Lạng Sơn","Lạng Sơn"],["Khâu nhục Lạng Sơn","Lạng Sơn"],
+            ["Gà nướng mắc khén","Điện Biên"],["Xôi nếp nương Điện Biên","Điện Biên"],["Pa pỉnh tộp","Điện Biên"],
+            ["Lợn cắp nách nướng","Lai Châu"],["Xôi tím Lai Châu","Lai Châu"]
+        ];
+        const FOODS_DB = RAW_FOODS.map((f, i) => ({ id:`f-${i}`, name:f[0], province:f[1] }));
+
+        // =========================================================================
+        // 7. TRẠNG THÁI & ĐỒNG BỘ THỜI GIAN THỰC VỚI GOOGLE SHEETS
+        // =========================================================================
+        const STORAGE_KEY = 'vixanhviet_sheets_sync_2026_v3';
+        let state = { visitors: 1520, headerTitle: '', headerHidden: false, localCheckins: [], sheetCheckins: [] };
+        let mapRegionFilter = 'all', regionFilterTab = 'all', latestCheckinId = null, currentStakeholder = 'gov', rankPeriod = 'day';
+
+        function createSeedData() {
+            const now = Date.now(), h = 3600000;
+            const seeds = [
+                { user:'Thầy Võ Thanh Hoà', province:'An Giang', ward:'Xã Bình Mỹ', region:'Cầu Đất Đà Lạt', tea:'Trà Ô Long Kim Tuyên', mood:MOODS[0], food:'Bánh bò thốt nốt', book:'Vũ Trung Tùy Bút (Thú uống trà)', ts: now - 1*h },
+                { user:'Minh Thư', province:'Lâm Đồng', ward:'Phường Xuân Trường - Đà Lạt', region:'Cầu Đất Đà Lạt', tea:'Trà Ô Long Kim Tuyên', mood:MOODS[1], food:'Bánh mì xíu mại Đà Lạt', book:'Truyện Kiều (Cảnh ngày xuân)', ts: now - 2*h },
+                { user:'Gia Bảo', province:'Hà Nội', ward:'Phường Hoàn Kiếm', region:'Tân Cương Thái Nguyên', tea:'Trà Xanh Trung Du', mood:MOODS[0], food:'Phở bò Hà Nội', book:'Cẩm Nang Khởi Nghiệp Xanh GenTea 2026', ts: now - 3*h },
+                { user:'Ngọc Hân', province:'TP. Hồ Chí Minh', ward:'Phường Bến Nghé', region:"Bảo Lộc B'Lao", tea:'Trà Lài & Ô Long Thúy Ngọc', mood:MOODS[2], food:'Cơm tấm Sài Gòn', book:'Lục Vân Tiên (Nghĩa khí Nam Bộ)', ts: now - 4*h },
+                { user:'Quốc Huy', province:'Cần Thơ', ward:'Phường Ninh Kiều', region:'Mộc Châu Sơn La', tea:'Trà Ô Long Mộc Châu', mood:MOODS[1], food:'Lẩu mắm Cần Thơ', book:'Sự Tích Cây Chè & Ca Dao Việt', ts: now - 5*h },
+                { user:'Khánh Linh', province:'Đà Nẵng', ward:'Phường Hải Châu', region:'Suối Giàng Lào Cai', tea:'Shan Tuyết Cây Tổ', mood:MOODS[3], food:'Mì Quảng Đà Nẵng', book:'Nhật Ký Trong Tù (Ngắm Trăng)', ts: now - 6*h },
+                { user:'Hoàng Nam', province:'Thái Nguyên', ward:'Xã Tân Cương', region:'Tân Cương Thái Nguyên', tea:'Trà Xanh Trung Du', mood:MOODS[0], food:'Bánh chưng Bờ Đậu', book:'Lão Hạc (Trích đoạn nhân văn)', ts: now - 26*h },
+                { user:'Phương Vy', province:'Gia Lai', ward:'Xã Biển Hồ', region:'Biển Hồ Gia Lai', tea:'Trà Đen Tây Nguyên', mood:MOODS[0], food:'Phở khô Gia Lai', book:'Cẩm Nang Khởi Nghiệp Xanh GenTea 2026', ts: now - 50*h },
+                { user:'Anh Tuấn', province:'Sơn La', ward:'Xã Tà Xùa', region:'Tà Xùa Sơn La', tea:'Trà Shan Tuyết Cổ Thụ', mood:MOODS[3], food:'Bê chao Mộc Châu', book:'Thơ Nôm Đường Luật Cổ Điển', ts: now - 72*h },
+                { user:'Thảo Nguyên', province:'Quảng Ninh', ward:'Xã Đường Hoa', region:'Đường Hoa Quảng Ninh', tea:'Trà Hoa Vàng & Trà Xanh Hải Hà', mood:MOODS[1], food:'Chả mực Hạ Long', book:'Truyện Kiều (Cảnh ngày xuân)', ts: now - 120*h }
+            ];
+            return seeds.map((s, idx) => attachCoords({ id:`seed-${idx}`, ...s, source:'seed' }));
+        }
+
+        function attachCoords(item) {
+            const p = PROVINCES_34.find(x => x.name.toLowerCase() === (item.province || '').toLowerCase()) || PROVINCES_34[0];
+            // Tạo độ lệch nhỏ cố định theo tên xã để các đèn cùng tỉnh không đè khít lên nhau
+            let hash = 0;
+            const key = (item.ward || item.user || '') + (item.ts || '');
+            for (let i = 0; i < key.length; i++) hash = ((hash << 5) - hash) + key.charCodeAt(i);
+            const jitterLat = ((hash % 100) / 100) * 0.22;
+            const jitterLon = (((hash >> 4) % 100) / 100) * 0.22;
+            return { ...item, lat: p.lat + jitterLat, lon: p.lon + jitterLon };
+        }
+
+        function getMergedCheckins() {
+            const map = new Map();
+            const addUnique = (arr) => {
+                arr.forEach(item => {
+                    const sig = `${item.user}|${item.province}|${item.region}|${item.food}`.toLowerCase();
+                    if (!map.has(sig)) map.set(sig, item);
+                });
+            };
+            // Ưu tiên dữ liệu thật từ Google Sheets
+            addUnique(state.sheetCheckins);
+            addUnique(state.localCheckins);
+            if (map.size < 8) addUnique(createSeedData());
+            return Array.from(map.values());
+        }
+
+        function parseSheetTime(t) {
+            if (!t) return Date.now();
+            const parsed = Date.parse(t);
+            return isNaN(parsed) ? Date.now() : parsed;
+        }
+
+        async function syncFromGoogleSheets(showNotify = false) {
+            const badge = document.getElementById('sync-status-badge');
+            badge.textContent = '🔄 Đang đồng bộ Sheets...';
+            try {
+                const res = await fetch(GOOGLE_SCRIPT_URL);
+                const json = await res.json();
+                if (json && json.status === 'success' && Array.isArray(json.data)) {
+                    state.sheetCheckins = json.data.map((row, idx) => attachCoords({
+                        id: `sheet-${idx}-${row.time || idx}`,
+                        user: row.user || 'Bạn trẻ yêu trà',
+                        province: row.province || 'An Giang',
+                        ward: row.ward || '',
+                        region: row.region || 'Cầu Đất Đà Lạt',
+                        tea: row.tea || 'Trà Ô Long Kim Tuyên',
+                        mood: row.mood || MOODS[0],
+                        food: row.food || 'Bánh bò thốt nốt',
+                        book: row.book || 'Vũ Trung Tùy Bút (Thú uống trà)',
+                        ts: parseSheetTime(row.time),
+                        source: 'sheets'
+                    }));
+                    saveLocalState();
+                    badge.textContent = `🟢 Đã đồng bộ (${json.total} dòng)`;
+                    refreshAllViews();
+                    if (showNotify) showToast(`🟢 Đã đồng bộ thành công ${json.total} lượt thắp đèn từ Google Sheets!`);
+                } else {
+                    badge.textContent = '🟡 Chế độ cục bộ';
+                }
+            } catch (err) {
+                badge.textContent = '🟠 Ngoại tuyến (Lưu cục bộ)';
+                if (showNotify) showToast('Không thể kết nối Google Sheets lúc này, đang hiển thị dữ liệu cục bộ.');
+            }
+        }
+
+        async function postToGoogleSheets(payload) {
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                document.getElementById('sync-status-badge').textContent = '🟢 Đã đồng bộ Google Sheets';
+                showToast(`🟢 Đã thắp đèn tại ${payload.ward ? payload.ward + ', ' : ''}${payload.province} và lưu đồng bộ lên Google Sheets!`);
+            } catch (err) {
+                showToast('🟠 Đã thắp đèn & lưu cục bộ (sẽ đồng bộ khi có mạng).');
+            }
+        }
+
+        function loadLocalState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
-                    state = JSON.parse(raw);
-                    if (!Array.isArray(state.checkins) || !state.checkins.length) state.checkins = createSeedData();
-                } else {
-                    state.checkins = createSeedData();
+                    const parsed = JSON.parse(raw);
+                    state = { ...state, ...parsed };
                 }
-                state.visitors = (state.visitors || 1286) + 1;
-                saveState();
-            } catch (e) {
-                state.checkins = createSeedData();
+                state.visitors = (state.visitors || 1520) + 1;
+                saveLocalState();
+            } catch (e) {}
+            if (state.headerTitle) document.getElementById('header-custom-title').textContent = state.headerTitle;
+            if (state.headerHidden) {
+                document.getElementById('custom-header-slot').classList.add('hidden');
+                document.getElementById('header-restore-bar').classList.remove('hidden');
             }
         }
-        function saveState() {
+        function saveLocalState() {
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         }
 
-        // 6. BẢN ĐỒ LEAFLET: OPENSTREETMAP CHUẨN + VỆ TINH ESRI (KHÔNG DÙNG CARTO)
-        let map = null, osmLayer = null, esriLayer = null, isSatellite = false;
-        let markers = {}, currentMapFilter = 'all', activeBeaconSpotId = null;
-
-        function initMap() {
-            map = L.map('vietnam-map', { zoomControl: false }).setView([16.0, 106.4], 6);
-
-            // Lớp OpenStreetMap chuẩn 100% miễn phí, không cần API Key
-            osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-                maxZoom: 19
+        // =========================================================================
+        // 8. TÍNH KÍCH THƯỚC LÁ TRÀ (CM) & ĐÁNH GIÁ 4 CẤP ĐỘ
+        // =========================================================================
+        function getRegionStats() {
+            const all = getMergedCheckins();
+            const counts = {};
+            TEA_REGIONS.forEach(r => counts[r.id] = 0);
+            all.forEach(c => {
+                const match = TEA_REGIONS.find(r => r.name === c.region || r.id === c.region);
+                if (match) counts[match.id]++;
             });
-
-            // Lớp Vệ tinh Esri World Imagery
-            esriLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{x}/{y}', {
-                attribution: 'Tiles &copy; Esri',
-                maxZoom: 18
+            return TEA_REGIONS.map(r => {
+                const cnt = counts[r.id] || 0;
+                const cm = Number((r.baseCm + cnt * 0.35).toFixed(2));
+                let level = 'Mầm non', badgeCls = 'bg-lime-100 text-lime-800', advice = 'Cần đẩy mạnh truyền thông du lịch số & kết nối tour trải nghiệm.';
+                if (cm > 9) { level = 'Cổ thụ thịnh vượng'; badgeCls = 'bg-emerald-700 text-white'; advice = 'Đủ sức phát triển du lịch trà cao cấp & xuất khẩu chỉ dẫn địa lý.'; }
+                else if (cm >= 6) { level = 'Xum xuê'; badgeCls = 'bg-emerald-100 text-emerald-800'; advice = 'Tối ưu chuỗi cung ứng, đóng gói combo trà + sách + đặc sản Gen Z.'; }
+                else if (cm >= 4) { level = 'Đâm chồi'; badgeCls = 'bg-teal-100 text-teal-800'; advice = 'Tăng cường điểm check-in QR và liên kết quán cà phê sách.'; }
+                return { ...r, count: cnt, cm, level, badgeCls, advice };
             });
-
-            osmLayer.addTo(map);
-            L.control.zoom({ position: 'topright' }).addTo(map);
-            renderMapMarkers();
         }
 
-        function toggleBaseMap() {
-            if (!map) return;
-            if (isSatellite) {
-                map.removeLayer(esriLayer);
-                osmLayer.addTo(map);
-                isSatellite = false;
-                document.getElementById('basemap-label').textContent = 'Chế độ Vệ tinh';
-            } else {
-                map.removeLayer(osmLayer);
-                esriLayer.addTo(map);
-                isSatellite = true;
-                document.getElementById('basemap-label').textContent = 'Bản đồ Chuẩn';
+        // =========================================================================
+        // 9. VẼ BẢN ĐỒ NGHỆ THUẬT ĐÊM VIỆT NAM (CANVAS 2D + SVG TƯƠNG TÁC)
+        // =========================================================================
+        function drawVietnamCanvas() {
+            const canvas = document.getElementById('vietnam-art-canvas');
+            if (!canvas) return;
+            const dpr = window.devicePixelRatio || 1;
+            const W = 600, H = 660;
+            canvas.width = W * dpr;
+            canvas.height = H * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+
+            // 1. Nền trời đêm xanh thẫm
+            const bgGrad = ctx.createRadialGradient(260, 290, 40, 300, 330, 460);
+            bgGrad.addColorStop(0, '#0f294a');
+            bgGrad.addColorStop(0.6, '#07172e');
+            bgGrad.addColorStop(1, '#030a17');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // 2. Bầu trời sao lấp lánh
+            for (let i = 0; i < 95; i++) {
+                const sx = (i * 97 + 19) % 580 + 10;
+                const sy = (i * 137 + 23) % 640 + 10;
+                const sr = (i % 4 === 0) ? 1.4 : 0.7;
+                ctx.fillStyle = `rgba(254, 243, 199, ${0.25 + (i % 5) * 0.14})`;
+                ctx.beginPath();
+                ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+                ctx.fill();
             }
-        }
 
-        function renderMapMarkers() {
-            Object.values(markers).forEach(m => map.removeLayer(m));
-            markers = {};
+            // 3. Dải đất liền hình chữ S phát sáng vàng ấm
+            const pts = VN_MAINLAND_COORDS.map(c => project(c[0], c[1]));
+            ctx.save();
+            ctx.shadowColor = 'rgba(251, 191, 36, 0.55)';
+            ctx.shadowBlur = 18;
+            ctx.beginPath();
+            pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+            ctx.closePath();
+            ctx.fillStyle = '#122c4d';
+            ctx.fill();
+            ctx.lineWidth = 1.8;
+            ctx.strokeStyle = 'rgba(253, 224, 71, 0.75)';
+            ctx.stroke();
+            ctx.restore();
 
-            const spots = currentMapFilter === 'all' ? TEA_SPOTS : TEA_SPOTS.filter(s => s.region === currentMapFilter);
-            spots.forEach(spot => {
-                const count = state.checkins.filter(c => c.spotId === spot.id).length;
-                const isActive = (activeBeaconSpotId === spot.id);
-
-                const icon = L.divIcon({
-                    className: 'custom-tea-beacon',
-                    html: `<div class="beacon-wrap ${isActive ? 'beacon-active' : ''}">
-                               <div class="beacon-ring"></div>
-                               <div class="beacon-core"></div>
-                           </div>`,
-                    iconSize: isActive ? [62, 62] : [34, 34],
-                    iconAnchor: isActive ? [31, 31] : [17, 17]
-                });
-
-                const popupHtml = `
-                    <div class="font-sans">
-                        <div class="bg-[#065f46] text-white px-3.5 py-2.5">
-                            <div class="text-[10px] font-bold uppercase text-[#fbbf24] flex justify-between">
-                                <span>Di sản Trà Việt</span><span>✨ ${count} ánh đèn</span>
-                            </div>
-                            <h4 class="text-sm font-extrabold leading-snug mt-0.5">${spot.name}</h4>
-                        </div>
-                        <div class="p-3.5 space-y-2 bg-white text-xs">
-                            <p class="text-stone-600 leading-relaxed">${spot.history}</p>
-                            <div class="bg-[#ecfdf5] text-[#065f46] font-bold px-2.5 py-1.5 rounded-lg border border-emerald-200">
-                                🍵 ${spot.tea}
-                            </div>
-                            <div class="grid grid-cols-2 gap-1.5 pt-1">
-                                <a href="https://www.google.com/maps/dir/?api=1&destination=${spot.lat},${spot.lng}" target="_blank" rel="noopener noreferrer" class="text-center py-2 px-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-emerald-800 font-bold text-[11px] transition">
-                                    🗺️ Chỉ đường Maps
-                                </a>
-                                <button onclick="quickCheckinSpot('${spot.id}')" class="py-2 px-2 rounded-xl bg-gradient-to-r from-[#d97706] to-[#f59e0b] text-white font-extrabold text-[11px] shadow">
-                                    ✨ Thắp đèn ngay
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-
-                const marker = L.marker([spot.lat, spot.lng], { icon }).addTo(map);
-                marker.bindTooltip(`<b>${spot.short}</b> (${count} đèn)`, { direction: 'top', offset: [0, -10] });
-                marker.bindPopup(popupHtml);
-                markers[spot.id] = marker;
+            // 4. Rải ánh đèn vàng ấm dọc hình chữ S (phong cách nghệ thuật Thắp Đèn Đọc Sách)
+            pts.forEach((p, idx) => {
+                if (idx % 2 === 0) {
+                    const g = ctx.createRadialGradient(p.x, p.y, 0.5, p.x, p.y, 9);
+                    g.addColorStop(0, 'rgba(255,255,255,0.85)');
+                    g.addColorStop(0.4, 'rgba(251,191,36,0.45)');
+                    g.addColorStop(1, 'rgba(251,191,36,0)');
+                    ctx.fillStyle = g;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 9, 0, Math.PI * 2);
+                    ctx.fill();
+                }
             });
 
-            updateTopStats();
+            // 5. Vẽ 6 đảo lớn ven bờ + Quần đảo Hoàng Sa & Trường Sa
+            const drawIslandDot = (lat, lon, r, glow) => {
+                const p = project(lat, lon);
+                if (glow) {
+                    const g = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r * 4);
+                    g.addColorStop(0, 'rgba(253,224,71,0.6)');
+                    g.addColorStop(1, 'rgba(253,224,71,0)');
+                    ctx.fillStyle = g;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, r * 4, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.fillStyle = '#fde68a';
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+                ctx.fill();
+            };
+            COASTAL_ISLANDS.forEach(i => drawIslandDot(i.lat, i.lon, i.r, false));
+            HOANG_SA_ISLANDS.forEach(c => drawIslandDot(c[0], c[1], 2.2, true));
+            TRUONG_SA_ISLANDS.forEach(c => drawIslandDot(c[0], c[1], 2.1, true));
+
+            // 6. Tiểu cảnh góc dưới phải: Đèn bàn cổ điển chiếu sáng quyển sách mở
+            ctx.save();
+            ctx.translate(435, 545);
+            const beam = ctx.createRadialGradient(102, 34, 6, 85, 78, 88);
+            beam.addColorStop(0, 'rgba(254, 240, 138, 0.72)');
+            beam.addColorStop(0.55, 'rgba(245, 158, 11, 0.22)');
+            beam.addColorStop(1, 'rgba(245, 158, 11, 0)');
+            ctx.fillStyle = beam;
+            ctx.beginPath();
+            ctx.moveTo(102, 30); ctx.lineTo(18, 102); ctx.lineTo(152, 102); ctx.closePath();
+            ctx.fill();
+
+            // Chân đèn & chụp đèn
+            ctx.strokeStyle = '#d97706'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(130, 98); ctx.quadraticCurveTo(138, 60, 108, 30); ctx.stroke();
+            ctx.fillStyle = '#92400e';
+            ctx.beginPath(); ctx.ellipse(130, 100, 15, 4, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(94, 30); ctx.lineTo(116, 20); ctx.lineTo(122, 38); ctx.lineTo(88, 39); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(103, 38, 5, 0, Math.PI * 2); ctx.fill();
+
+            // Quyển sách mở
+            ctx.fillStyle = '#fef3c7';
+            ctx.beginPath(); ctx.moveTo(30, 88); ctx.quadraticCurveTo(48, 80, 64, 90); ctx.lineTo(64, 99); ctx.quadraticCurveTo(48, 89, 32, 97); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#fde68a';
+            ctx.beginPath(); ctx.moveTo(98, 88); ctx.quadraticCurveTo(80, 80, 64, 90); ctx.lineTo(64, 99); ctx.quadraticCurveTo(80, 89, 96, 97); ctx.closePath(); ctx.fill();
+            ctx.restore();
         }
 
-        function filterMap(region) {
-            currentMapFilter = region;
-            document.querySelectorAll('.map-filter-btn').forEach(btn => {
-                btn.className = (btn.dataset.mapfilter === region)
-                    ? 'map-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-tea-primary text-white transition'
-                    : 'map-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white text-tea-primary border border-emerald-200 transition';
+        function initSovereigntyLabels() {
+            let html = '';
+            COASTAL_ISLANDS.forEach(i => {
+                const p = project(i.lat, i.lon);
+                const dx = i.lon < 105 ? -6 : 6;
+                const anc = i.lon < 105 ? 'end' : 'start';
+                html += `<text x="${p.x + dx}" y="${p.y + 3}" text-anchor="${anc}" fill="#cbd5e1" font-size="7.5" font-weight="600">${i.name}</text>`;
             });
-            renderMapMarkers();
-            if (region === 'lam-dong') map.flyTo([11.75, 108.15], 9, { duration: 1 });
-            else if (region === 'tay-nguyen') map.flyTo([14.04, 108.0], 9, { duration: 1 });
-            else if (region === 'mien-bac') map.flyTo([21.6, 105.0], 7, { duration: 1 });
-            else map.flyTo([16.0, 106.4], 6, { duration: 1 });
+            const sea = project(13.8, 113.2);
+            html += `<text x="${sea.x}" y="${sea.y}" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="800" letter-spacing="3.5" opacity="0.5">BIỂN ĐÔNG</text>`;
+
+            const hs = project(16.4, 112.0);
+            html += `<text x="${hs.x}" y="${hs.y + 26}" text-anchor="middle" fill="#fde68a" font-size="8.5" font-weight="800">QUẦN ĐẢO HOÀNG SA</text>
+                     <text x="${hs.x}" y="${hs.y + 36}" text-anchor="middle" fill="#cbd5e1" font-size="7" font-weight="600">(TP. ĐÀ NẴNG - VIỆT NAM)</text>`;
+
+            const ts = project(10.0, 114.0);
+            html += `<text x="${ts.x}" y="${ts.y + 44}" text-anchor="middle" fill="#fde68a" font-size="8.5" font-weight="800">QUẦN ĐẢO TRƯỜNG SA</text>
+                     <text x="${ts.x}" y="${ts.y + 54}" text-anchor="middle" fill="#cbd5e1" font-size="7" font-weight="600">(TỈNH KHÁNH HÒA - VIỆT NAM)</text>`;
+            document.getElementById('svg-sovereignty-labels').innerHTML = html;
         }
 
-        // 7. TAB 1: VÙNG TRÀ
-        function renderRegionsTab() {
-            const grid = document.getElementById('regions-grid');
-            grid.innerHTML = TEA_SPOTS.map(s => {
-                const cnt = state.checkins.filter(c => c.spotId === s.id).length;
+        function renderInteractiveSvgMap() {
+            const all = getMergedCheckins();
+            const rStats = getRegionStats();
+
+            // 1. Vẽ các đốm đèn vàng đọc sách
+            document.getElementById('svg-lights-layer').innerHTML = all.map(c => {
+                const p = project(c.lat, c.lon);
+                const isNew = c.id === latestCheckinId;
                 return `
-                    <div onclick="focusRegion('${s.id}')" class="cursor-pointer bg-tea-cream hover:bg-tea-soft/80 rounded-2xl p-3.5 border border-emerald-100 hover:border-tea-primary/50 transition space-y-1.5">
-                        <div class="flex items-center justify-between gap-1">
-                            <span class="text-xs font-extrabold text-tea-primary">${s.short}</span>
-                            <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">✨ ${cnt}</span>
-                        </div>
-                        <p class="text-[11px] text-stone-600 line-clamp-2">${s.history}</p>
-                        <div class="text-[11px] font-semibold text-emerald-700">🍵 ${s.tea}</div>
-                    </div>
+                    <g style="cursor:pointer" onmouseenter="showLightTooltip(event, '${c.id}')" onmouseleave="hideMapTooltip()" onclick="showLightTooltip(event, '${c.id}')">
+                        ${isNew ? `<circle cx="${p.x}" cy="${p.y}" r="5" fill="none" stroke="#fde047" class="ripple-ring"/>` : ''}
+                        <circle cx="${p.x}" cy="${p.y}" r="${isNew ? 16 : 9}" fill="url(#goldGlow)"/>
+                        <circle cx="${p.x}" cy="${p.y}" r="${isNew ? 3.5 : 2.1}" fill="${isNew ? '#ffffff' : '#fef08a'}"/>
+                    </g>
                 `;
             }).join('');
-            showRegionDetail(TEA_SPOTS[0].id);
+
+            // 2. Vẽ 12 lá trà tỉ lệ thuận theo kích thước (cm)
+            const filteredRegions = mapRegionFilter === 'all' ? rStats : rStats.filter(r => r.group === mapRegionFilter);
+            document.getElementById('svg-tea-layer').innerHTML = filteredRegions.map(r => {
+                const p = project(r.lat, r.lon);
+                const scale = Math.min(1.85, Math.max(0.75, r.cm / 5.0));
+                return `
+                    <g class="tea-marker-group" transform="translate(${p.x}, ${p.y}) scale(${scale})"
+                       onmouseenter="showTeaTooltip(event, '${r.id}')" onmouseleave="hideMapTooltip()" onclick="focusRegionOnTab('${r.id}')">
+                        <circle cx="0" cy="0" r="5" fill="none" stroke="#34d399" stroke-width="1.2" class="tea-pulse-ring"/>
+                        <circle cx="0" cy="0" r="6.5" fill="#064e3b" stroke="#34d399" stroke-width="1.3" filter="url(#strongGlow)"/>
+                        <path d="M-2.5,2.5 Q-2.5,-4 4.5,-4 Q4.5,3 -2.5,2.5 Z" fill="#34d399"/>
+                    </g>
+                `;
+            }).join('');
+
+            document.getElementById('map-lights-count').textContent = all.length;
         }
 
-        function focusRegion(spotId) {
-            showRegionDetail(spotId);
-            const spot = TEA_SPOTS.find(s => s.id === spotId);
-            if (spot && map) {
-                activeBeaconSpotId = spotId;
-                currentMapFilter = 'all';
-                renderMapMarkers();
-                map.flyTo([spot.lat, spot.lng], 10, { duration: 1.1 });
-                setTimeout(() => { if (markers[spotId]) markers[spotId].openPopup(); }, 1150);
-            }
+        function triggerCheckinMapEffects(fromLat, fromLon, regionObj) {
+            const p1 = project(fromLat, fromLon);
+            const p2 = project(regionObj.lat, regionObj.lon);
+            const midX = (p1.x + p2.x) / 2 + 24, midY = (p1.y + p2.y) / 2 - 24;
+            document.getElementById('svg-arcs-layer').innerHTML =
+                `<path d="M ${p1.x} ${p1.y} Q ${midX} ${midY} ${p2.x} ${p2.y}" fill="none" stroke="#fde047" stroke-width="2.4" stroke-linecap="round" filter="url(#strongGlow)" class="energy-arc"/>`;
+            document.getElementById('svg-float-cm-layer').innerHTML =
+                `<g class="float-cm-badge"><text x="${p2.x}" y="${p2.y - 12}" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="800">+0.35 cm</text></g>`;
+            setTimeout(() => {
+                document.getElementById('svg-arcs-layer').innerHTML = '';
+                document.getElementById('svg-float-cm-layer').innerHTML = '';
+            }, 2700);
         }
 
-        function showRegionDetail(spotId) {
-            const s = TEA_SPOTS.find(x => x.id === spotId) || TEA_SPOTS[0];
-            document.getElementById('region-detail-card').innerHTML = `
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="text-sm sm:text-base font-extrabold text-tea-primary font-serif">${s.name}</h3>
-                    <button onclick="quickCheckinSpot('${s.id}')" class="px-3 py-1 rounded-xl bg-tea-gold text-white text-[11px] font-bold hover:opacity-90">✨ Thắp đèn tại đây</button>
-                </div>
-                <p class="text-xs text-stone-700 leading-relaxed">${s.history}</p>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
-                    <div class="bg-white rounded-xl p-2 border border-emerald-100"><strong>🍵 Trà:</strong> ${s.tea}</div>
-                    <div class="bg-white rounded-xl p-2 border border-amber-100"><strong>🍲 Đặc sản:</strong> ${s.food}</div>
-                    <div class="bg-white rounded-xl p-2 border border-indigo-100"><strong>📖 Sách gợi ý:</strong> ${s.book}</div>
-                </div>
-            `;
+        function showLightTooltip(evt, cid) {
+            const c = getMergedCheckins().find(x => x.id === cid);
+            if (!c) return;
+            document.getElementById('tt-badge').textContent = `✨ ${c.ward ? c.ward + ', ' : ''}${c.province}`;
+            document.getElementById('tt-title').textContent = c.user;
+            document.getElementById('tt-body').innerHTML = `<div>🍵 ${c.tea}</div><div>🍲 ${c.food}</div><div>📖 ${c.book}</div>`;
+            positionTooltip(evt);
+        }
+        function showTeaTooltip(evt, rid) {
+            const r = getRegionStats().find(x => x.id === rid);
+            if (!r) return;
+            document.getElementById('tt-badge').textContent = `🍃 ${r.cm} cm • ${r.level}`;
+            document.getElementById('tt-title').textContent = r.name;
+            document.getElementById('tt-body').innerHTML = `<div>⛰️ ${r.alt} • ${r.variety}</div><div>📈 ${r.count} lượt chọn (+${(r.count*0.35).toFixed(2)} cm)</div>`;
+            positionTooltip(evt);
+        }
+        function positionTooltip(evt) {
+            const stage = document.getElementById('map-stage');
+            const tt = document.getElementById('map-tooltip');
+            const rect = stage.getBoundingClientRect();
+            let left = (evt.clientX - rect.left) + 12, top = (evt.clientY - rect.top) - 16;
+            if (left + 240 > rect.width) left = Math.max(8, rect.width - 248);
+            if (top + 110 > rect.height) top = Math.max(8, rect.height - 118);
+            tt.style.left = left + 'px'; tt.style.top = Math.max(8, top) + 'px';
+            tt.classList.remove('hidden');
+        }
+        function hideMapTooltip() { document.getElementById('map-tooltip').classList.add('hidden'); }
+        function setMapRegionFilter(f) {
+            mapRegionFilter = f;
+            document.querySelectorAll('.mrf-btn').forEach(b => {
+                b.className = b.dataset.mrf === f
+                    ? 'mrf-btn px-2 py-1 rounded-lg text-[10px] font-bold bg-amber-500/30 text-amber-200 border border-amber-400/50'
+                    : 'mrf-btn px-2 py-1 rounded-lg text-[10px] font-semibold bg-white/5 text-stone-300 border border-white/10';
+            });
+            renderInteractiveSvgMap();
+        }
+        function toggleFullscreenMap() {
+            const el = document.getElementById('map-art-container');
+            if (!document.fullscreenElement) { if (el.requestFullscreen) el.requestFullscreen(); }
+            else { if (document.exitFullscreen) document.exitFullscreen(); }
+        }
+        function focusRegionOnTab(rid) {
+            switchTab('regions');
+            const r = TEA_REGIONS.find(x => x.id === rid);
+            if (r) showToast(`🍃 Đang xem vùng trà ${r.name}`);
         }
 
-        function quickCheckinSpot(spotId) {
-            document.getElementById('ci-spot').value = spotId;
-            autoSuggestCombo();
-            switchTab('checkin');
-            showToast('Đã chọn vùng trà! Hãy bấm "Thắp Đèn Lên Bản Đồ".');
-        }
-
-        // 8. TAB 2: THẮP ĐÈN CHECK-IN
-        function initCheckinForm() {
-            const provOpts = PROVINCES_34.map(p => `<option value="${p}">${p}</option>`).join('');
-            document.getElementById('ci-province').innerHTML = provOpts;
-            document.getElementById('ci-province').value = 'An Giang';
-            document.getElementById('food-province-filter').innerHTML = `<option value="all">Tất cả 34 Tỉnh</option>` + provOpts;
-
-            document.getElementById('ci-spot').innerHTML = TEA_SPOTS.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+        // =========================================================================
+        // 10. FORM THẮP ĐÈN, 12 VÙNG TRÀ, ĐẶC SẢN & SÁCH, THỐNG KÊ 3 NHÀ
+        // =========================================================================
+        function initForms() {
+            document.getElementById('ci-province').innerHTML = PROVINCES_34.map(p => `<option value="${p.name}">${p.name}</option>`).join('');
+            document.getElementById('food-province-filter').innerHTML = `<option value="all">Tất cả 34 Tỉnh/Thành</option>` + PROVINCES_34.map(p => `<option value="${p.name}">${p.name}</option>`).join('');
+            document.getElementById('ci-region').innerHTML = TEA_REGIONS.map(r => `<option value="${r.name}">${r.name}</option>`).join('');
+            document.getElementById('ci-tea').innerHTML = TEA_REGIONS.map(r => `<option value="${r.variety}">${r.variety}</option>`).join('');
             document.getElementById('ci-mood').innerHTML = MOODS.map(m => `<option value="${m}">${m}</option>`).join('');
-            document.getElementById('ci-tea').innerHTML = TEA_TYPES.map(t => `<option value="${t}">${t}</option>`).join('');
             document.getElementById('ci-food').innerHTML = FOODS_DB.map(f => `<option value="${f.name}">${f.name} (${f.province})</option>`).join('');
-            document.getElementById('ci-book').innerHTML = BOOKS_DB.map(b => `<option value="${b.title}">${b.title}</option>`).join('');
+            document.getElementById('ci-book').innerHTML = [
+                `<optgroup label="📖 Sách Lật 3D Đọc Trực Tiếp (Miễn phí)">`,
+                ...EBOOKS_PUBLIC.map(b => `<option value="${b.title}">${b.title}</option>`),
+                `</optgroup><optgroup label="🛡️ Sách Hiện Đại (Giới thiệu)">`,
+                ...EBOOKS_COPYRIGHT.map(b => `<option value="${b.title}">${b.title}</option>`),
+                `</optgroup>`
+            ].join('');
+            document.getElementById('eb-age-filter').innerHTML = `<option value="all">Tất cả Độ tuổi</option>` + AGE_GROUPS.map(a => `<option value="${a}">${a}</option>`).join('');
+            document.getElementById('eb-mood-filter').innerHTML = `<option value="all">Tất cả Tâm trạng</option>` + MOODS.map(m => `<option value="${m}">${m}</option>`).join('');
 
-            document.getElementById('book-age-filter').innerHTML = `<option value="all">Tất cả Độ tuổi</option>` + AGE_GROUPS.map(a => `<option value="${a}">${a}</option>`).join('');
-            document.getElementById('book-mood-filter').innerHTML = `<option value="all">Tất cả Tâm trạng</option>` + MOODS.map(m => `<option value="${m}">${m}</option>`).join('');
+            onProvinceChange();
 
-            autoSuggestCombo();
-
-            document.getElementById('checkin-form').addEventListener('submit', function(e) {
+            document.getElementById('checkin-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const name = document.getElementById('ci-name').value.trim() || 'Bạn trẻ yêu trà';
-                const province = document.getElementById('ci-province').value;
-                const spotId = document.getElementById('ci-spot').value;
-                const tea = document.getElementById('ci-tea').value;
-                const food = document.getElementById('ci-food').value;
-                const book = document.getElementById('ci-book').value;
+                const payload = {
+                    user: document.getElementById('ci-name').value.trim() || 'Bạn trẻ yêu trà',
+                    province: document.getElementById('ci-province').value,
+                    ward: document.getElementById('ci-ward').value.trim(),
+                    region: document.getElementById('ci-region').value,
+                    tea: document.getElementById('ci-tea').value,
+                    mood: document.getElementById('ci-mood').value,
+                    food: document.getElementById('ci-food').value,
+                    book: document.getElementById('ci-book').value
+                };
+                const newEntry = attachCoords({ id: 'local-' + Date.now(), ...payload, ts: Date.now(), source: 'local' });
+                state.localCheckins.push(newEntry);
+                latestCheckinId = newEntry.id;
+                saveLocalState();
 
-                state.checkins.push({ name, province, spotId, tea, food, book, timestamp: Date.now() });
-                saveState();
+                const regionObj = TEA_REGIONS.find(r => r.name === payload.region) || TEA_REGIONS[0];
+                refreshAllViews();
+                triggerCheckinMapEffects(newEntry.lat, newEntry.lon, regionObj);
 
-                activeBeaconSpotId = spotId;
-                currentMapFilter = 'all';
-                renderMapMarkers();
-                renderRegionsTab();
-                renderStatsTab();
+                document.getElementById('brew-recipe-box').classList.remove('hidden');
+                document.getElementById('brew-recipe-text').innerHTML =
+                    `Dùng <strong>5g ${payload.tea}</strong> (${payload.region}), tráng ấm nước 85–90°C trong 5 giây, hãm 25 giây rồi rót ra chén. Thưởng thức cùng <strong>${payload.food}</strong> và đọc <em>“${payload.book}”</em>!`;
 
-                const spot = TEA_SPOTS.find(s => s.id === spotId);
-                if (spot && map) {
-                    map.flyTo([spot.lat, spot.lng], 10, { duration: 1.2 });
-                    setTimeout(() => { if (markers[spotId]) markers[spotId].openPopup(); }, 1250);
-                }
-                showToast(`✨ ${name} (${province}) vừa thắp sáng đèn tại ${spot ? spot.short : ''}!`);
+                await postToGoogleSheets(payload);
             });
         }
 
-        function autoSuggestCombo() {
-            const spot = TEA_SPOTS.find(s => s.id === document.getElementById('ci-spot').value) || TEA_SPOTS[0];
-            const province = document.getElementById('ci-province').value;
-            const mood = document.getElementById('ci-mood').value;
-
-            if (TEA_TYPES.includes(spot.tea)) document.getElementById('ci-tea').value = spot.tea;
-            const provFoods = FOODS_DB.filter(f => f.province === province);
-            if (provFoods.length) document.getElementById('ci-food').value = provFoods[0].name;
-            const moodBooks = BOOKS_DB.filter(b => b.mood === mood);
-            if (moodBooks.length) document.getElementById('ci-book').value = moodBooks[Math.floor(Math.random() * moodBooks.length)].title;
+        function onProvinceChange() {
+            const pName = document.getElementById('ci-province').value;
+            const pObj = PROVINCES_34.find(p => p.name === pName);
+            if (pObj) {
+                document.getElementById('ward-suggestions').innerHTML = pObj.wards.map(w => `<option value="${w}">`).join('');
+                document.getElementById('ci-ward').value = pObj.wards[0] || '';
+            }
+            const fMatch = FOODS_DB.find(f => f.province === pName);
+            if (fMatch) document.getElementById('ci-food').value = fMatch.name;
+        }
+        function onRegionSelectChange() {
+            const rName = document.getElementById('ci-region').value;
+            const rObj = TEA_REGIONS.find(r => r.name === rName);
+            if (rObj) document.getElementById('ci-tea').value = rObj.variety;
         }
 
-        // 9. TAB 3: KHO ĐẶC SẢN & TỦ SÁCH
-        function switchSubLib(which) {
-            const isFood = (which === 'foods');
-            document.getElementById('sub-foods').classList.toggle('hidden', !isFood);
-            document.getElementById('sub-books').classList.toggle('hidden', isFood);
-            document.getElementById('sub-btn-foods').className = isFood
-                ? 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-tea-primary text-white shadow-sm transition'
-                : 'flex-1 py-2 rounded-xl text-xs font-bold text-stone-600 hover:bg-tea-soft transition';
-            document.getElementById('sub-btn-books').className = !isFood
-                ? 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-tea-primary text-white shadow-sm transition'
-                : 'flex-1 py-2 rounded-xl text-xs font-bold text-stone-600 hover:bg-tea-soft transition';
+        function filterRegions(g) {
+            regionFilterTab = g;
+            document.querySelectorAll('.rf-btn').forEach(b => {
+                b.className = b.dataset.rf === g
+                    ? 'rf-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-tea-primary text-white'
+                    : 'rf-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-tea-soft text-tea-primary';
+            });
+            renderRegionsTab();
+        }
+        function renderRegionsTab() {
+            const list = getRegionStats().filter(r => regionFilterTab === 'all' || r.group === regionFilterTab);
+            document.getElementById('regions-grid').innerHTML = list.map(r => `
+                <div class="bg-tea-cream rounded-2xl p-3.5 border border-emerald-100 space-y-2 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="text-xs font-extrabold text-tea-primary">🍃 ${r.name}</div>
+                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${r.badgeCls} shrink-0">${r.cm} cm</span>
+                        </div>
+                        <div class="text-[10px] text-stone-500 mt-0.5">Độ cao: ${r.alt} • ${r.variety}</div>
+                        <div class="text-[11px] font-bold text-emerald-700 mt-1">Cấp độ: ${r.level} (${r.count} lượt)</div>
+                        <p class="text-[11px] text-stone-600 mt-1 leading-snug">${r.advice}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-1 border-t border-emerald-100/70">
+                        <button onclick="setMapRegionFilter('${r.group}')" class="text-[10px] font-bold text-tea-primary hover:underline">Xem trên bản đồ</button>
+                        <a href="${r.driveUrl}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-tea-gold hover:underline">Media 5TB Drive ↗</a>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        function renderFoodsList() {
+        function switchCatalogSub(sub) {
+            document.getElementById('catalog-sub-books').classList.toggle('hidden', sub !== 'books');
+            document.getElementById('catalog-sub-foods').classList.toggle('hidden', sub !== 'foods');
+            document.getElementById('sub-btn-books').className = sub === 'books' ? 'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-tea-primary text-white transition' : 'flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-tea-soft text-tea-primary transition';
+            document.getElementById('sub-btn-foods').className = sub === 'foods' ? 'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-tea-primary text-white transition' : 'flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-tea-soft text-tea-primary transition';
+        }
+        function renderCatalogBooks() {
+            const age = document.getElementById('eb-age-filter').value;
+            const mood = document.getElementById('eb-mood-filter').value;
+            const pub = EBOOKS_PUBLIC.filter(b => (age === 'all' || b.age === age) && (mood === 'all' || b.mood === mood));
+            document.getElementById('ebooks-public-grid').innerHTML = pub.map(b => `
+                <div class="bg-tea-soft/70 rounded-2xl p-3 border border-emerald-200 flex flex-col justify-between gap-2">
+                    <div>
+                        <span class="text-[9px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-full">${b.license}</span>
+                        <div class="text-xs font-extrabold text-tea-primary mt-1">${b.title}</div>
+                        <div class="text-[10px] text-stone-600">${b.author} • 🍵 ${b.tea}</div>
+                    </div>
+                    <button onclick="openFlipbook('${b.id}')" class="w-full py-1.5 rounded-xl bg-tea-primary hover:bg-tea-dark text-white text-[11px] font-bold transition">📖 Mở Sách Lật 3D</button>
+                </div>
+            `).join('');
+
+            const cr = EBOOKS_COPYRIGHT.filter(b => (age === 'all' || b.age === age) && (mood === 'all' || b.mood === mood));
+            document.getElementById('ebooks-copyright-grid').innerHTML = cr.map(b => `
+                <div class="bg-tea-cream rounded-2xl p-3 border border-amber-200/80 space-y-1">
+                    <div class="text-xs font-bold text-stone-800">${b.title}</div>
+                    <div class="text-[10px] text-stone-500">${b.author} • ${b.age}</div>
+                    <div class="text-[10px] text-amber-800 font-semibold">Khuyến khích mua sách chính hãng (NXB Trẻ, Kim Đồng, Waka).</div>
+                </div>
+            `).join('');
+        }
+        function renderCatalogFoods() {
             const q = document.getElementById('food-search').value.toLowerCase().trim();
-            const reg = document.getElementById('food-region-filter').value;
             const prov = document.getElementById('food-province-filter').value;
-            const list = FOODS_DB.filter(f =>
-                (!q || f.name.toLowerCase().includes(q) || f.province.toLowerCase().includes(q)) &&
-                (reg === 'all' || f.region === reg) &&
-                (prov === 'all' || f.province === prov)
-            );
+            const list = FOODS_DB.filter(f => (!q || f.name.toLowerCase().includes(q) || f.province.toLowerCase().includes(q)) && (prov === 'all' || f.province === prov));
+            document.getElementById('foods-count-label').textContent = `Hiển thị ${list.length} / ${FOODS_DB.length} món đặc sản`;
             document.getElementById('foods-grid').innerHTML = list.map(f => `
-                <div class="bg-tea-cream rounded-2xl p-3 border border-emerald-100 flex flex-col justify-between gap-2">
+                <div class="bg-tea-cream rounded-2xl p-3 border border-emerald-100 flex items-center justify-between gap-2">
                     <div>
-                        <div class="flex justify-between text-[10px] mb-1">
-                            <span class="font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">${f.province}</span>
-                            <span class="text-stone-400">${f.region}</span>
-                        </div>
+                        <div class="text-[10px] font-bold text-amber-800">${f.province}</div>
                         <div class="text-xs font-bold text-stone-800">${f.name}</div>
-                        <div class="text-[11px] text-tea-primary mt-0.5">🍵 ${f.tea}</div>
                     </div>
-                    <button onclick="pickFood('${f.name.replace(/'/g, "\\'")}')" class="w-full py-1.5 rounded-xl bg-white hover:bg-tea-primary hover:text-white text-tea-primary border border-emerald-200 text-[11px] font-bold transition">Chọn Check-in</button>
+                    <button onclick="pickFood('${f.name.replace(/'/g,"\\'")}', '${f.province}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-tea-primary hover:text-white text-tea-primary border border-emerald-200 text-[10px] font-bold shrink-0">Chọn</button>
                 </div>
             `).join('');
         }
-
-        function renderBooksList() {
-            const age = document.getElementById('book-age-filter').value;
-            const mood = document.getElementById('book-mood-filter').value;
-            const list = BOOKS_DB.filter(b =>
-                (age === 'all' || b.age === age) &&
-                (mood === 'all' || b.mood === mood)
-            );
-            document.getElementById('books-grid').innerHTML = list.map(b => `
-                <div class="bg-tea-cream rounded-2xl p-3 border border-indigo-100 flex flex-col justify-between gap-2">
-                    <div>
-                        <div class="flex flex-wrap gap-1 mb-1">
-                            <span class="text-[10px] font-bold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">${b.age}</span>
-                            <span class="text-[10px] font-semibold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">${b.mood}</span>
-                        </div>
-                        <div class="text-xs font-bold text-stone-800">${b.title}</div>
-                        <div class="text-[11px] text-stone-500">Tác giả: ${b.author}</div>
-                    </div>
-                    <button onclick="pickBook('${b.title.replace(/'/g, "\\'")}')" class="w-full py-1.5 rounded-xl bg-white hover:bg-indigo-600 hover:text-white text-indigo-700 border border-indigo-200 text-[11px] font-bold transition">Chọn đọc</button>
-                </div>
-            `).join('');
-        }
-
-        function pickFood(name) {
+        function pickFood(name, prov) {
+            document.getElementById('ci-province').value = prov;
+            onProvinceChange();
             document.getElementById('ci-food').value = name;
             switchTab('checkin');
-            showToast(`Đã chọn món "${name}"!`);
-        }
-        function pickBook(title) {
-            document.getElementById('ci-book').value = title;
-            switchTab('checkin');
-            showToast(`Đã chọn sách "${title}"!`);
+            showToast(`Đã chọn đặc sản "${name}"!`);
         }
 
-        // 10. TAB 4: THỐNG KÊ & XẾP HẠNG
-        let rankPeriod = 'day';
+        // =========================================================================
+        // 11. MODAL SÁCH LẬT 3D (FLIPBOOK) + TỰ ĐỌC SAU 5 PHÚT & WEB AUDIO API
+        // =========================================================================
+        let activeBook = null, spreadIdx = 0, fbFontSize = 16, countdownSec = 300, countdownTimer = null, isAutoReading = false;
+
+        function playWebAudioEffect(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                if (type === 'flip') {
+                    const bufferSize = ctx.sampleRate * 0.12;
+                    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize) * 0.25;
+                    const noise = ctx.createBufferSource(); noise.buffer = buffer;
+                    noise.connect(ctx.destination); noise.start();
+                } else if (type === 'chime') {
+                    const osc = ctx.createOscillator(), gain = ctx.createGain();
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(528, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 2.2);
+                    osc.connect(gain); gain.connect(ctx.destination);
+                    osc.start(); osc.stop(ctx.currentTime + 2.2);
+                }
+            } catch (e) {}
+        }
+
+        function openSelectedBookFlipbook() {
+            const title = document.getElementById('ci-book').value;
+            const pub = EBOOKS_PUBLIC.find(b => b.title === title) || EBOOKS_PUBLIC[0];
+            openFlipbook(pub.id);
+        }
+        function openFlipbook(bookId) {
+            activeBook = EBOOKS_PUBLIC.find(b => b.id === bookId) || EBOOKS_PUBLIC[0];
+            spreadIdx = 0;
+            document.getElementById('fb-license').textContent = `✓ ${activeBook.license}`;
+            document.getElementById('fb-title').textContent = `${activeBook.title} – ${activeBook.author}`;
+            document.getElementById('flipbook-modal').classList.remove('hidden');
+            renderFlipbookSpread();
+            startAutoReadCountdown(300);
+        }
+        function closeFlipbook() {
+            stopSpeech();
+            clearInterval(countdownTimer);
+            document.getElementById('flipbook-modal').classList.add('hidden');
+        }
+        function renderFlipbookSpread(animClass = '') {
+            if (!activeBook) return;
+            const leftIdx = spreadIdx * 2, rightIdx = leftIdx + 1;
+            const spread = document.getElementById('fb-spread');
+            spread.classList.remove('flip-next-anim', 'flip-prev-anim');
+            if (animClass) { void spread.offsetWidth; spread.classList.add(animClass); }
+            document.getElementById('fb-page-left').textContent = activeBook.pages[leftIdx] || '';
+            document.getElementById('fb-page-right').textContent = activeBook.pages[rightIdx] || '— Hết sách —';
+            document.getElementById('fb-page-indicator').textContent = `Trang ${leftIdx + 1}–${Math.min(rightIdx + 1, activeBook.pages.length)} / ${activeBook.pages.length}`;
+        }
+        function flipPage(dir) {
+            if (!activeBook) return;
+            const maxSpread = Math.ceil(activeBook.pages.length / 2) - 1;
+            const next = spreadIdx + dir;
+            if (next < 0 || next > maxSpread) return;
+            spreadIdx = next;
+            playWebAudioEffect('flip');
+            renderFlipbookSpread(dir > 0 ? 'flip-next-anim' : 'flip-prev-anim');
+            if (isAutoReading) speakCurrentSpread();
+        }
+        function startAutoReadCountdown(sec) {
+            clearInterval(countdownTimer);
+            countdownSec = sec;
+            updateCountdownUI();
+            countdownTimer = setInterval(() => {
+                countdownSec--;
+                updateCountdownUI();
+                if (countdownSec <= 0) {
+                    clearInterval(countdownTimer);
+                    playWebAudioEffect('chime');
+                    isAutoReading = true;
+                    document.getElementById('btn-speech-toggle').textContent = '⏹ Dừng đọc';
+                    showToast('🔔 Đã kích hoạt chế độ Tự đọc sách & phát âm thanh!');
+                    speakCurrentSpread();
+                }
+            }, 1000);
+        }
+        function updateCountdownUI() {
+            const m = String(Math.floor(Math.max(0, countdownSec) / 60)).padStart(2, '0');
+            const s = String(Math.max(0, countdownSec) % 60).padStart(2, '0');
+            document.getElementById('fb-countdown-badge').textContent = `⏳ Tự đọc sau: ${m}:${s}`;
+        }
+        function testFastAutoRead() {
+            stopSpeech();
+            startAutoReadCountdown(5);
+            showToast('⚡ Đã bật Test nhanh: Sách sẽ phát chuông thiền và tự đọc sau 5 giây!');
+        }
+        function toggleSpeechNow() {
+            if (isAutoReading) { stopSpeech(); }
+            else {
+                clearInterval(countdownTimer);
+                isAutoReading = true;
+                document.getElementById('btn-speech-toggle').textContent = '⏹ Dừng đọc';
+                playWebAudioEffect('chime');
+                speakCurrentSpread();
+            }
+        }
+        function speakCurrentSpread() {
+            if (!('speechSynthesis' in window) || !activeBook) return;
+            window.speechSynthesis.cancel();
+            const text = (activeBook.pages[spreadIdx * 2] || '') + '. ' + (activeBook.pages[spreadIdx * 2 + 1] || '');
+            const utt = new SpeechSynthesisUtterance(text);
+            utt.lang = 'vi-VN'; utt.rate = 0.95;
+            utt.onend = () => {
+                const maxSpread = Math.ceil(activeBook.pages.length / 2) - 1;
+                if (isAutoReading && spreadIdx < maxSpread) {
+                    spreadIdx++;
+                    playWebAudioEffect('flip');
+                    renderFlipbookSpread('flip-next-anim');
+                    setTimeout(() => speakCurrentSpread(), 600);
+                } else { stopSpeech(); }
+            };
+            window.speechSynthesis.speak(utt);
+        }
+        function stopSpeech() {
+            isAutoReading = false;
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('btn-speech-toggle').textContent = '🔊 Đọc ngay';
+        }
+        function changeFbFont(d) {
+            fbFontSize = Math.min(24, Math.max(13, fbFontSize + d * 2));
+            document.getElementById('fb-page-left').style.fontSize = fbFontSize + 'px';
+            document.getElementById('fb-page-right').style.fontSize = fbFontSize + 'px';
+        }
+        function setFbTheme(t) {
+            const box = document.getElementById('flipbook-box');
+            box.classList.remove('bg-[#faf5e6]','text-stone-800','bg-white','text-stone-900','bg-[#0b1b30]','text-amber-50');
+            if (t === 'night') box.classList.add('bg-[#0b1b30]','text-amber-50');
+            else if (t === 'light') box.classList.add('bg-white','text-stone-900');
+            else box.classList.add('bg-[#faf5e6]','text-stone-800');
+        }
+
+        // =========================================================================
+        // 12. THỐNG KÊ 3 NHÀ, XẾP HẠNG, XUẤT CSV & CHẬU XANH
+        // =========================================================================
         function setRankPeriod(p) {
             rankPeriod = p;
-            document.querySelectorAll('.period-btn').forEach(btn => {
-                btn.className = (btn.dataset.period === p)
-                    ? 'period-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-tea-primary text-white'
-                    : 'period-btn px-3 py-1 rounded-lg text-[11px] font-semibold text-stone-600';
+            document.querySelectorAll('.period-btn').forEach(b => {
+                b.className = b.dataset.period === p ? 'period-btn px-2 py-1 rounded-lg text-[10px] font-bold bg-tea-primary text-white' : 'period-btn px-2 py-1 rounded-lg text-[10px] font-semibold text-stone-600';
             });
-            renderRankings();
+            renderStatsTab();
         }
+        function switchStakeholder(sh) {
+            currentStakeholder = sh;
+            document.querySelectorAll('.sh-btn').forEach(b => {
+                b.className = b.dataset.sh === sh ? 'sh-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-tea-primary text-white transition' : 'sh-btn py-2 px-2 rounded-xl text-[11px] font-semibold text-stone-600 hover:bg-tea-soft transition';
+            });
+            renderStatsTab();
+        }
+        function renderStatsTab() {
+            const all = getMergedCheckins();
+            const now = Date.now(), d = 86400000;
+            const limits = { day: 1*d, week: 7*d, month: 30*d, year: 365*d };
+            const items = all.filter(c => (now - (c.ts || now)) <= limits[rankPeriod]);
 
-        function updateTopStats() {
-            document.getElementById('stat-visitors').textContent = state.visitors.toLocaleString('vi-VN');
-            document.getElementById('stat-lights').textContent = state.checkins.length;
-            const litSpots = new Set(state.checkins.map(c => c.spotId)).size;
-            document.getElementById('map-lit-summary').textContent = `${litSpots}/12 vùng trà đang sáng (${state.checkins.length} lượt)`;
+            const buildRank = (field, color, id) => {
+                const m = {};
+                items.forEach(i => { if (i[field]) m[i[field]] = (m[i[field]] || 0) + 1; });
+                const sorted = Object.entries(m).sort((a,b) => b[1] - a[1]).slice(0, 4);
+                const max = sorted.length ? sorted[0][1] : 1;
+                document.getElementById(id).innerHTML = sorted.length ? sorted.map(([k, v], i) => `
+                    <div class="space-y-0.5"><div class="flex justify-between text-[11px]"><span class="truncate font-semibold">${i+1}. ${k}</span><span class="font-bold">${v}</span></div>
+                    <div class="w-full h-1.5 bg-white rounded-full overflow-hidden"><div class="h-full ${color}" style="width:${Math.round(v/max*100)}%"></div></div></div>
+                `).join('') : '<p class="text-[11px] text-stone-400">Chưa có dữ liệu.</p>';
+            };
+            buildRank('tea', 'bg-emerald-600', 'rank-tea');
+            buildRank('food', 'bg-amber-500', 'rank-food');
+            buildRank('book', 'bg-indigo-500', 'rank-book');
 
-            const provCounts = {};
-            state.checkins.forEach(c => provCounts[c.province] = (provCounts[c.province] || 0) + 1);
-            const topProv = Object.entries(provCounts).sort((a, b) => b[1] - a[1])[0];
-            if (topProv) document.getElementById('stat-top-province').textContent = topProv[0];
+            const rStats = getRegionStats().sort((a,b) => b.cm - a.cm);
+            const lowRegions = rStats.filter(r => r.cm < 4).map(r => `${r.name} (${r.cm} cm)`);
+            const topRegion = rStats[0];
+            const litProvs = new Set(all.map(c => c.province)).size;
+            const panel = document.getElementById('stakeholder-panel');
 
-            if (state.checkins.length) {
-                const last = state.checkins[state.checkins.length - 1];
-                const sp = TEA_SPOTS.find(s => s.id === last.spotId);
-                document.getElementById('map-latest-checkin').innerHTML =
-                    `<strong>${last.name}</strong> (${last.province}) vừa thắp đèn tại <strong>${sp ? sp.short : ''}</strong> • ${last.tea}`;
+            if (currentStakeholder === 'gov') {
+                panel.innerHTML = `
+                    <div class="font-extrabold text-tea-primary">🏛️ Nhà Nước & Quy Hoạch Du Lịch Bền Vững</div>
+                    <p>Độ phủ văn hóa đọc & thưởng trà: <strong>${litProvs}/34 tỉnh thành</strong> (${all.length} lượt đồng bộ). Vùng trà dẫn đầu: <strong>${topRegion.name} (${topRegion.cm} cm)</strong>.</p>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-amber-900">
+                        <strong>Cảnh báo vùng trà cần ưu tiên xúc tiến (&lt; 4 cm):</strong> ${lowRegions.length ? lowRegions.join(', ') : 'Tất cả 12 vùng trà đều đã vượt mốc 4 cm!'}
+                    </div>`;
+            } else if (currentStakeholder === 'biz') {
+                panel.innerHTML = `
+                    <div class="font-extrabold text-tea-primary">🏭 Nhà Sản Xuất, Doanh Nghiệp & Startup GenTea</div>
+                    <p>Top 3 vùng trà có kích thước lá lớn nhất để ưu tiên đóng gói <strong>Combo Trà + Đặc sản + Chậu bã trà</strong>:</p>
+                    <div class="space-y-1">${rStats.slice(0,3).map((r,i) => `<div class="bg-white px-3 py-1.5 rounded-xl border border-emerald-100 flex justify-between font-semibold"><span>🔥 #${i+1} ${r.name} (${r.variety})</span><span class="text-tea-primary font-extrabold">${r.cm} cm</span></div>`).join('')}</div>`;
+            } else {
+                panel.innerHTML = `
+                    <div class="font-extrabold text-tea-primary">🌿 Người Tiêu Dùng & Cộng Đồng Sống Xanh</div>
+                    <p>Mỗi lượt check-in của bạn giúp cộng đồng minh bạch sức sống 12 vùng trà Việt, đọc sách bản quyền miễn phí và lan tỏa lối sống giảm nhựa thông qua chậu cây tự hủy từ bã trà.</p>`;
             }
         }
 
-        function renderStatsTab() {
-            // Biểu đồ thanh 34 tỉnh thành
-            const provCounts = {};
-            state.checkins.forEach(c => provCounts[c.province] = (provCounts[c.province] || 0) + 1);
-            const sorted = Object.entries(provCounts).sort((a, b) => b[1] - a[1]);
-            document.getElementById('active-provinces-count').textContent = `${sorted.length}/34 tỉnh`;
-            const maxVal = sorted.length ? sorted[0][1] : 1;
-
-            document.getElementById('province-bars').innerHTML = sorted.slice(0, 8).map(([prov, cnt]) => `
-                <div class="space-y-1">
-                    <div class="flex justify-between text-xs"><span class="font-semibold">${prov}</span><span class="font-bold text-tea-primary">${cnt} lượt</span></div>
-                    <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-tea-primary to-emerald-400 rounded-full" style="width:${Math.round(cnt / maxVal * 100)}%"></div>
-                    </div>
-                </div>
-            `).join('');
-
-            // Live Feed
-            document.getElementById('live-feed-list').innerHTML = [...state.checkins].reverse().slice(0, 10).map(c => {
-                const sp = TEA_SPOTS.find(s => s.id === c.spotId);
-                return `
-                    <div class="bg-tea-cream rounded-xl p-2.5 border border-emerald-100 text-xs">
-                        <div class="flex justify-between font-bold text-tea-primary">
-                            <span>✨ ${c.name} (${c.province})</span>
-                            <span class="text-tea-gold text-[10px]">${sp ? sp.short : ''}</span>
-                        </div>
-                        <div class="text-[11px] text-stone-600 mt-0.5">🍵 ${c.tea} • 🍲 ${c.food} • 📖 ${c.book}</div>
-                    </div>
-                `;
-            }).join('');
-
-            renderRankings();
+        function exportStatsCSV() {
+            const all = getMergedCheckins();
+            const header = ['Nguoi_Dung','Tinh_Thanh','Xa_Phuong','Vung_Tra','Loai_Tra','Tam_Trang','Dac_San','Sach_Doc'];
+            const rows = all.map(c => [`"${c.user}"`,`"${c.province}"`,`"${c.ward||''}"`,`"${c.region}"`,`"${c.tea}"`,`"${c.mood}"`,`"${c.food}"`,`"${c.book}"`].join(','));
+            const blob = new Blob(['\uFEFF' + [header.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'Bao_Cao_Vi_Xanh_Viet_2026.csv';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+            showToast('Đã xuất file báo cáo .CSV thành công!');
         }
 
-        function renderRankings() {
-            const now = Date.now(), d = 86400000;
-            const limits = { day: 1 * d, week: 7 * d, month: 30 * d, year: 365 * d };
-            const items = state.checkins.filter(c => (now - c.timestamp) <= limits[rankPeriod]);
-
-            const topOf = (field) => {
-                const m = {};
-                items.forEach(i => { if (i[field]) m[i[field]] = (m[i[field]] || 0) + 1; });
-                return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 5);
-            };
-            const draw = (id, arr) => {
-                const medals = ['🥇', '🥈', '🥉', '4.', '5.'];
-                document.getElementById(id).innerHTML = arr.length
-                    ? arr.map(([k, v], i) => `<div class="flex justify-between gap-2 text-[11px]"><span class="truncate font-semibold">${medals[i]} ${k}</span><span class="font-bold text-tea-primary">${v}</span></div>`).join('')
-                    : `<p class="text-[11px] text-stone-400">Chưa có dữ liệu.</p>`;
-            };
-            draw('rank-tea', topOf('tea'));
-            draw('rank-food', topOf('food'));
-            draw('rank-book', topOf('book'));
+        function calcGreenImpact() {
+            const n = parseInt(document.getElementById('pot-slider').value, 10) || 500;
+            document.getElementById('pot-slider-val').textContent = n.toLocaleString('vi-VN') + ' chậu';
+            document.getElementById('impact-tea').textContent = (n * 50).toLocaleString('vi-VN') + ' g';
+            document.getElementById('impact-plastic').textContent = n.toLocaleString('vi-VN') + ' chậu';
+            document.getElementById('impact-co2').textContent = (n * 0.07).toFixed(1) + ' kg';
+        }
+        function copyWebLink() {
+            const t = document.createElement('input'); t.value = window.location.href;
+            document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
+            showToast('Đã sao chép đường link Web!');
         }
 
-        // 11. TAB 5: MÔ PHỎNG QUÉT MÃ QR NHẬT KÝ XANH
-        let qrCounter = 1;
-        function simulateQRScan() {
-            qrCounter++;
-            const teas = ['Ô Long Cầu Đất', 'Trà Lài Bảo Lộc', 'Trà Xanh Tân Cương', 'Shan Tuyết Suối Giàng'];
-            const pick = teas[qrCounter % teas.length];
-            document.getElementById('qr-result-box').innerHTML = `
-                <p class="font-bold text-tea-primary">🌱 Đã quét thành công mã chậu: VXV-BM2026-00${qrCounter}</p>
-                <p>• Nguyên liệu: <strong>50g bã trà ${pick}</strong> + 30g xơ dừa + 20g tinh bột tự nhiên.</p>
-                <p>• Tác động xanh: Thay thế 1 chậu nhựa, giảm 70g CO₂, tự phân hủy hoàn toàn thành phân hữu cơ sau 30–60 ngày.</p>
-            `;
-            showToast(`Đã quét mã QR chậu cây VXV-BM2026-00${qrCounter}!`);
+        function updateLiveHeader() {
+            const all = getMergedCheckins();
+            const pCount = {};
+            all.forEach(c => pCount[c.province] = (pCount[c.province] || 0) + 1);
+            const topP = Object.entries(pCount).sort((a,b) => b[1] - a[1])[0];
+            document.getElementById('live-visitors').textContent = state.visitors.toLocaleString('vi-VN');
+            document.getElementById('live-lights').textContent = all.length;
+            document.getElementById('live-top-prov').textContent = topP ? topP[0] : 'An Giang';
         }
 
-        // 12. CHUYỂN TAB & TOAST
+        function refreshAllViews() {
+            renderInteractiveSvgMap();
+            renderRegionsTab();
+            renderStatsTab();
+            updateLiveHeader();
+        }
+
         function switchTab(name) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.getElementById(`panel-${name}`).classList.add('active');
             document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.className = (btn.dataset.tab === name)
-                    ? 'tab-btn flex-1 min-w-[105px] py-2.5 px-2.5 rounded-xl text-xs font-bold bg-tea-primary text-white shadow-sm flex items-center justify-center gap-1.5 transition'
-                    : 'tab-btn flex-1 min-w-[105px] py-2.5 px-2.5 rounded-xl text-xs font-semibold text-stone-600 hover:bg-tea-soft flex items-center justify-center gap-1.5 transition';
+                btn.className = btn.dataset.tab === name
+                    ? 'tab-btn flex-1 min-w-[100px] py-2.5 px-2 rounded-xl text-xs font-bold bg-tea-primary text-white shadow-sm flex items-center justify-center gap-1.5 transition'
+                    : 'tab-btn flex-1 min-w-[100px] py-2.5 px-2 rounded-xl text-xs font-semibold text-stone-600 hover:bg-tea-soft flex items-center justify-center gap-1.5 transition';
             });
             if (name === 'stats') renderStatsTab();
+            if (name === 'regions') renderRegionsTab();
+        }
+
+        function toggleEditHeader() {
+            const el = document.getElementById('header-custom-title');
+            const btn = document.getElementById('btn-edit-header');
+            const editing = el.getAttribute('contenteditable') === 'true';
+            if (!editing) {
+                el.setAttribute('contenteditable', 'true'); el.classList.add('bg-amber-50','ring-2','ring-tea-gold'); el.focus();
+                btn.innerHTML = '<span>Lưu</span>';
+            } else {
+                el.setAttribute('contenteditable', 'false'); el.classList.remove('bg-amber-50','ring-2','ring-tea-gold');
+                state.headerTitle = el.textContent.trim(); saveLocalState();
+                btn.innerHTML = '<i data-lucide="pencil" class="w-3 h-3"></i> <span>Sửa nhanh</span>';
+                if (window.lucide) lucide.createIcons();
+                showToast('Đã lưu tiêu đề Đầu trang!');
+            }
+        }
+        function toggleHideHeader() {
+            const slot = document.getElementById('custom-header-slot');
+            const bar = document.getElementById('header-restore-bar');
+            const hide = !slot.classList.contains('hidden');
+            slot.classList.toggle('hidden', hide); bar.classList.toggle('hidden', !hide);
+            state.headerHidden = hide; saveLocalState();
         }
 
         let toastTimer = null;
         function showToast(msg) {
             const el = document.getElementById('toast');
             document.getElementById('toast-text').textContent = msg;
-            el.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-12px]');
-            el.classList.add('opacity-100', 'translate-y-0');
+            el.classList.remove('opacity-0','pointer-events-none','translate-y-[-12px]');
+            el.classList.add('opacity-100','translate-y-0');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
-                el.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-12px]');
-                el.classList.remove('opacity-100', 'translate-y-0');
-            }, 3200);
+                el.classList.add('opacity-0','pointer-events-none','translate-y-[-12px]');
+                el.classList.remove('opacity-100','translate-y-0');
+            }, 3600);
         }
 
-        // KHỞI CHẠY
         window.addEventListener('DOMContentLoaded', () => {
-            loadState();
-            initMap();
-            initCheckinForm();
-            renderRegionsTab();
-            renderFoodsList();
-            renderBooksList();
-            renderStatsTab();
+            loadLocalState();
+            drawVietnamCanvas();
+            initSovereigntyLabels();
+            initForms();
+            renderCatalogBooks();
+            renderCatalogFoods();
+            calcGreenImpact();
+            document.getElementById('phygital-qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=064e3b&data=${encodeURIComponent(window.location.href || 'https://vixanhviet.github.io/vi-xanh-viet-2026/')}`;
+            refreshAllViews();
+            syncFromGoogleSheets(false);
             if (window.lucide) lucide.createIcons();
         });
     </script>
